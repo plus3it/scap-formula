@@ -2,7 +2,7 @@
 <ocil:ocil xmlns:ocil="http://scap.nist.gov/schema/ocil/2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <ocil:generator>
     <ocil:product_name>build_shorthand.py from SCAP Security Guide</ocil:product_name>
-    <ocil:product_version>ssg: 0.1.82</ocil:product_version>
+    <ocil:product_version>ssg: 0.1.83</ocil:product_version>
     <ocil:schema_version>2.0</ocil:schema_version>
     <ocil:timestamp>2021-03-02T15:45:39</ocil:timestamp>
   </ocil:generator>
@@ -799,6 +799,12 @@
         <ocil:test_action_ref>ocil:ssg-audit_rules_privileged_commands_unix_update_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-audit_rules_privileged_commands_useradd_ocil:questionnaire:1">
+      <ocil:title>Ensure auditd Collects Information on the Use of Privileged Commands - useradd</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-audit_rules_privileged_commands_useradd_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-audit_rules_privileged_commands_userhelper_ocil:questionnaire:1">
       <ocil:title>Ensure auditd Collects Information on the Use of Privileged Commands - userhelper</ocil:title>
       <ocil:actions>
@@ -809,6 +815,12 @@
       <ocil:title>Ensure auditd Collects Information on the Use of Privileged Commands - usermod</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-audit_rules_privileged_commands_usermod_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-audit_rules_session_events_ocil:questionnaire:1">
+      <ocil:title>Record Attempts to Alter Process and Session Initiation Information</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-audit_rules_session_events_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-audit_rules_sudoers_ocil:questionnaire:1">
@@ -1057,16 +1069,22 @@
         <ocil:test_action_ref>ocil:ssg-banner_etc_issue_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-banner_etc_issue_net_ocil:questionnaire:1">
-      <ocil:title>Modify the System Login Banner for Remote Connections</ocil:title>
+    <ocil:questionnaire id="ocil:ssg-banner_etc_issue_cis_ocil:questionnaire:1">
+      <ocil:title>Ensure Local Login Warning Banner Is Configured Properly</ocil:title>
       <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-banner_etc_issue_net_action:testaction:1</ocil:test_action_ref>
+        <ocil:test_action_ref>ocil:ssg-banner_etc_issue_cis_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-banner_etc_motd_ocil:questionnaire:1">
-      <ocil:title>Modify the System Message of the Day Banner</ocil:title>
+    <ocil:questionnaire id="ocil:ssg-banner_etc_issue_net_cis_ocil:questionnaire:1">
+      <ocil:title>Ensure Remote Login Warning Banner Is Configured Properly</ocil:title>
       <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-banner_etc_motd_action:testaction:1</ocil:test_action_ref>
+        <ocil:test_action_ref>ocil:ssg-banner_etc_issue_net_cis_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-banner_etc_motd_cis_ocil:questionnaire:1">
+      <ocil:title>Ensure Message Of The Day Is Configured Properly</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-banner_etc_motd_cis_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-chronyd_client_only_ocil:questionnaire:1">
@@ -1139,6 +1157,12 @@
       <ocil:title>Configure opensc Smart Card Drivers</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-configure_opensc_card_drivers_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-configure_openssl_crypto_policy_ocil:questionnaire:1">
+      <ocil:title>Configure OpenSSL library to use System Crypto Policy</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-configure_openssl_crypto_policy_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-configure_ssh_crypto_policy_ocil:questionnaire:1">
@@ -1369,6 +1393,12 @@
         <ocil:test_action_ref>ocil:ssg-enable_authselect_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-enable_gpgcheck_for_all_repositories_ocil:questionnaire:1">
+      <ocil:title>Ensure gpgcheck Is Enabled for All Package Repositories</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-enable_gpgcheck_for_all_repositories_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-encrypt_partitions_ocil:questionnaire:1">
       <ocil:title>Encrypt Partitions</ocil:title>
       <ocil:actions>
@@ -1391,12 +1421,6 @@
       <ocil:title>Ensure gpgcheck Enabled for Local Packages</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-ensure_gpgcheck_local_packages_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-ensure_gpgcheck_never_disabled_ocil:questionnaire:1">
-      <ocil:title>Ensure gpgcheck Enabled for All dnf Package Repositories</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-ensure_gpgcheck_never_disabled_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-ensure_pam_wheel_group_empty_ocil:questionnaire:1">
@@ -2093,18 +2117,6 @@
       <ocil:title>Verify Permissions on /var/log/messages File</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-file_permissions_var_log_messages_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-fips_crypto_subpolicy_ocil:questionnaire:1">
-      <ocil:title>FIPS Must Use a Supported Subpolicy</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-fips_crypto_subpolicy_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-fips_custom_stig_sub_policy_ocil:questionnaire:1">
-      <ocil:title>Implement STIG Sub Crypto Policy</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-fips_custom_stig_sub_policy_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-firewalld-backend_ocil:questionnaire:1">
@@ -4792,6 +4804,14 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-audit_rules_privileged_commands_useradd_action:testaction:1" question_ref="ocil:ssg-audit_rules_privileged_commands_useradd_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-audit_rules_privileged_commands_userhelper_action:testaction:1" question_ref="ocil:ssg-audit_rules_privileged_commands_userhelper_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
@@ -4801,6 +4821,14 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-audit_rules_privileged_commands_usermod_action:testaction:1" question_ref="ocil:ssg-audit_rules_privileged_commands_usermod_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-audit_rules_session_events_action:testaction:1" question_ref="ocil:ssg-audit_rules_session_events_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -5136,7 +5164,7 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-banner_etc_issue_net_action:testaction:1" question_ref="ocil:ssg-banner_etc_issue_net_question:question:1">
+    <ocil:boolean_question_test_action id="ocil:ssg-banner_etc_issue_cis_action:testaction:1" question_ref="ocil:ssg-banner_etc_issue_cis_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -5144,7 +5172,15 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-banner_etc_motd_action:testaction:1" question_ref="ocil:ssg-banner_etc_motd_question:question:1">
+    <ocil:boolean_question_test_action id="ocil:ssg-banner_etc_issue_net_cis_action:testaction:1" question_ref="ocil:ssg-banner_etc_issue_net_cis_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-banner_etc_motd_cis_action:testaction:1" question_ref="ocil:ssg-banner_etc_motd_cis_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -5241,6 +5277,14 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-configure_opensc_card_drivers_action:testaction:1" question_ref="ocil:ssg-configure_opensc_card_drivers_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-configure_openssl_crypto_policy_action:testaction:1" question_ref="ocil:ssg-configure_openssl_crypto_policy_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -5552,6 +5596,14 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-enable_gpgcheck_for_all_repositories_action:testaction:1" question_ref="ocil:ssg-enable_gpgcheck_for_all_repositories_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-encrypt_partitions_action:testaction:1" question_ref="ocil:ssg-encrypt_partitions_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
@@ -5577,14 +5629,6 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-ensure_gpgcheck_local_packages_action:testaction:1" question_ref="ocil:ssg-ensure_gpgcheck_local_packages_question:question:1">
-      <ocil:when_true>
-        <ocil:result>PASS</ocil:result>
-      </ocil:when_true>
-      <ocil:when_false>
-        <ocil:result>FAIL</ocil:result>
-      </ocil:when_false>
-    </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-ensure_gpgcheck_never_disabled_action:testaction:1" question_ref="ocil:ssg-ensure_gpgcheck_never_disabled_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -6513,22 +6557,6 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-file_permissions_var_log_messages_action:testaction:1" question_ref="ocil:ssg-file_permissions_var_log_messages_question:question:1">
-      <ocil:when_true>
-        <ocil:result>PASS</ocil:result>
-      </ocil:when_true>
-      <ocil:when_false>
-        <ocil:result>FAIL</ocil:result>
-      </ocil:when_false>
-    </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-fips_crypto_subpolicy_action:testaction:1" question_ref="ocil:ssg-fips_crypto_subpolicy_question:question:1">
-      <ocil:when_true>
-        <ocil:result>PASS</ocil:result>
-      </ocil:when_true>
-      <ocil:when_false>
-        <ocil:result>FAIL</ocil:result>
-      </ocil:when_false>
-    </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-fips_custom_stig_sub_policy_action:testaction:1" question_ref="ocil:ssg-fips_custom_stig_sub_policy_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -9987,6 +10015,15 @@ $ sudo auditctl -l | grep unix_update
       Is it the case that the command does not return a line, or the line is commented out?
       </ocil:question_text>
     </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-audit_rules_privileged_commands_useradd_question:question:1">
+      <ocil:question_text>Verify that Amazon Linux 2023 is configured to audit the execution of the "useradd" command with the following command:
+
+$ sudo auditctl -l | grep useradd
+
+-a always,exit -F path=/usr/bin/useradd -F perm=x -F auid&gt;=1000 -F auid!=unset -k privileged-useradd
+      Is it the case that the command does not return a line, or the line is commented out?
+      </ocil:question_text>
+    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-audit_rules_privileged_commands_userhelper_question:question:1">
       <ocil:question_text>Verify that Amazon Linux 2023 is configured to audit the execution of the "userhelper" command with the following command:
 
@@ -10003,6 +10040,15 @@ $ sudo auditctl -l | grep usermod
 
 -a always,exit -F path=/usr/bin/usermod -F perm=x -F auid&gt;=1000 -F auid!=unset -k privileged-usermod
       Is it the case that the command does not return a line, or the line is commented out?
+      </ocil:question_text>
+    </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-audit_rules_session_events_question:question:1">
+      <ocil:question_text>To determine if the system is configured to audit attempts to alter process
+and session initiation information, run the following command:
+$ sudo auditctl -l | grep -E '(/var/run/utmp|/var/log/btmp|/var/log/wtmp)'
+If the system is configured to watch these files, lines should be returned for
+each file specified (and with perm=wa for each).
+      Is it the case that there is not output?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-audit_rules_sudoers_question:question:1">
@@ -10507,17 +10553,25 @@ $ cat /etc/issue
       Is it the case that it does not display the required banner?
       </ocil:question_text>
     </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-banner_etc_issue_net_question:question:1">
-      <ocil:question_text>To check if the system login banner is compliant, run the following command:
-$ cat /etc/issue.net
-      Is it the case that it does not display the required banner?
+    <ocil:boolean_question id="ocil:ssg-banner_etc_issue_cis_question:question:1">
+      <ocil:question_text>Run the following command and verify no results are returned:
+
+$ grep -E -i "(\\\v|\\\r|\\\m|\\\s|$(grep '^ID=' /etc/os-release | cut -d= -f2 | sed -e 's/"//g'))" /etc/issue
+      Is it the case that any results are returned?
       </ocil:question_text>
     </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-banner_etc_motd_question:question:1">
-      <ocil:question_text>To check if the system motd banner is compliant,
-run the following command:
-$ cat /etc/motd
-      Is it the case that it does not display the required banner?
+    <ocil:boolean_question id="ocil:ssg-banner_etc_issue_net_cis_question:question:1">
+      <ocil:question_text>Run the following command and verify no results are returned:
+
+$ grep -E -i "(\\\v|\\\r|\\\m|\\\s|$(grep '^ID=' /etc/os-release | cut -d= -f2 | sed -e 's/"//g'))" /etc/issue.net
+      Is it the case that any results are returned?
+      </ocil:question_text>
+    </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-banner_etc_motd_cis_question:question:1">
+      <ocil:question_text>Run the following command and verify no results are returned:
+
+$ grep -E -i "(\\\v|\\\r|\\\m|\\\s|$(grep '^ID=' /etc/os-release | cut -d= -f2 | sed -e 's/"//g'))" /etc/motd
+      Is it the case that any results are returned?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-chronyd_client_only_question:question:1">
@@ -10642,6 +10696,17 @@ $ grep card_drivers /etc/opensc.conf
 
 card_drivers = ;
       Is it the case that "&lt;sub idref="var_smartcard_drivers" /&gt;" is not listed as a card driver, or there is no line returned for "card_drivers"?
+      </ocil:question_text>
+    </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-configure_openssl_crypto_policy_question:question:1">
+      <ocil:question_text>To verify that OpenSSL uses the system crypto policy, check out that the OpenSSL config file
+/etc/pki/tls/openssl.cnf contains the [ crypto_policy ] section with the
+.include /etc/crypto-policies/back-ends/opensslcnf.config directive:
+
+
+$ sudo grep '\.include\s* /etc/crypto-policies/back-ends/opensslcnf.config$' /etc/pki/tls/openssl.cnf.
+      Is it the case that the OpenSSL config file doesn't contain the whole section,
+or the section doesn't contain the &lt;pre&gt;.include /etc/crypto-policies/back-ends/opensslcnf.config&lt;/pre&gt; directive?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-configure_ssh_crypto_policy_question:question:1">
@@ -10985,7 +11050,8 @@ If the log_group is "root" or is not set, the correct permissions are 0700, othe
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-disable_ctrlaltdel_burstaction_question:question:1">
-      <ocil:question_text>To ensure the system is configured to ignore the Ctrl-Alt-Del setting,
+      <ocil:question_text>
+To ensure the system is configured to ignore the Ctrl-Alt-Del setting,
 enter the following command:
 $ sudo grep -i ctrlaltdelburstaction /etc/systemd/system.conf
 The output should return:
@@ -11041,6 +11107,16 @@ If authselect is enabled on the system, the output should show the ID of the pro
       Is it the case that authselect is not used to manage user authentication setup on the system?
       </ocil:question_text>
     </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-enable_gpgcheck_for_all_repositories_question:question:1">
+      <ocil:question_text>To determine whether dnf has been configured to disable
+gpgcheck for any repos, inspect all files in
+ and ensure the following does not appear in any
+sections:
+gpgcheck=0
+A value of 0 indicates that gpgcheck has been disabled for that repo.
+      Is it the case that GPG checking is disabled?
+      </ocil:question_text>
+    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-encrypt_partitions_question:question:1">
       <ocil:question_text>Check the system partitions to determine if they are encrypted with the following command:
 blkid
@@ -11086,16 +11162,6 @@ localpkg_gpgcheck=1
 
 If "localpkg_gpgcheck" is not set to "1", "True", or "yes", or if the option is missing or commented out, ask the System Administrator how the certificates for patches and other operating system components are verified.
       Is it the case that there is no process to validate certificates for local packages that is approved by the organization?
-      </ocil:question_text>
-    </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-ensure_gpgcheck_never_disabled_question:question:1">
-      <ocil:question_text>To determine whether dnf has been configured to disable
-gpgcheck for any repos,  inspect all files in
-/etc/yum.repos.d and ensure the following does not appear in any
-sections:
-gpgcheck=0
-A value of 0 indicates that gpgcheck has been disabled for that repo.
-      Is it the case that GPG checking is disabled?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-ensure_pam_wheel_group_empty_question:question:1">
@@ -11165,6 +11231,7 @@ stat: cannot stat `/etc/at.deny': No such file or directory
 Check the group-owner of each audit tool by running the following command:
 
 
+
 $ sudo stat -c "%G %n" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/rsyslogd /sbin/augenrules
 
 
@@ -11186,6 +11253,7 @@ root /sbin/augenrules
 Check the owner of each audit tool by running the following command:
 
 
+
 $ sudo stat -c "%U %n" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/rsyslogd /sbin/augenrules
 
 
@@ -11205,6 +11273,7 @@ root /sbin/augenrules
       <ocil:question_text>Verify the audit tools are protected from unauthorized access, deletion, or modification by checking the permissive mode.
 
 Check the octal permission of each audit tool by running the following command:
+
 
 
 $ sudo stat -c "%U %n" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/rsyslogd /sbin/augenrules
@@ -12376,23 +12445,6 @@ If properly configured, the output should indicate the following permissions:
       Is it the case that /var/log/messages does not have unix mode -rw-------?
       </ocil:question_text>
     </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-fips_crypto_subpolicy_question:question:1">
-      <ocil:question_text>Show the configured systemwide cryptographic policy by running the following command:
-
-$ sudo update-crypto-policies --show
-FIPS
-      Is it the case that using an insecure sub-policy?
-      </ocil:question_text>
-    </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-fips_custom_stig_sub_policy_question:question:1">
-      <ocil:question_text>Verify that /etc/crypto-policies/policies/modules/STIG.pmod exists and has the following content:
-
-cipher@SSH=AES-256-GCM AES-256-CTR AES-128-GCM AES-128-CTR
-mac@SSH=HMAC-SHA2-512 HMAC-SHA2-256
-
-      Is it the case that the STIG subpolicy does not exist?
-      </ocil:question_text>
-    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-firewalld-backend_question:question:1">
       <ocil:question_text>Verify "nftables" is configured to allow rate limits on any connection to the system with the following command:
 
@@ -12552,7 +12604,8 @@ Fill in GRUBENV_FILE_LOCATION based on information above.
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-grub2_password_question:question:1">
-      <ocil:question_text>First, check whether the password is defined in either /boot/grub2/user.cfg or
+      <ocil:question_text>
+First, check whether the password is defined in either /boot/grub2/user.cfg or
 /boot/grub2/grub.cfg.
 Run the following commands:
 $ sudo grep '^[\s]*GRUB2_PASSWORD=grub\.pbkdf2\.sha512.*$' /boot/grub2/user.cfg
@@ -14114,7 +14167,7 @@ crypt_style =
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-set_password_hashing_algorithm_logindefs_question:question:1">
       <ocil:question_text>
-Verify that the shadow password suite configuration is set to encrypt password with a FIPS 140-2 approved cryptographic hashing algorithm.
+Verify that the shadow password suite configuration is set to encrypt password with a FIPS 140-2-approved cryptographic hashing algorithm.
 
 Check the hashing algorithm that is being used to hash passwords with the following command:
 
@@ -15055,7 +15108,7 @@ enp6s0          ethernet  disconnected  --
 p2p-dev-wlp7s0  wifi-p2p  disconnected  --
 lo              loopback  unmanaged     --
 virbr0-nic      tun       unmanaged     --
-      Is it the case that a wireless interface is configured and has not been documented and approved by the Information System Security Officer (ISSO)?
+      Is it the case that a wireless interface is configured and has not been documented and approved by the information system security officer (ISSO)?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-xwindows_remove_packages_question:question:1">

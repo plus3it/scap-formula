@@ -2,7 +2,7 @@
 <ocil:ocil xmlns:ocil="http://scap.nist.gov/schema/ocil/2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <ocil:generator>
     <ocil:product_name>build_shorthand.py from SCAP Security Guide</ocil:product_name>
-    <ocil:product_version>ssg: 0.1.82</ocil:product_version>
+    <ocil:product_version>ssg: 0.1.83</ocil:product_version>
     <ocil:schema_version>2.0</ocil:schema_version>
     <ocil:timestamp>2021-03-02T15:45:39</ocil:timestamp>
   </ocil:generator>
@@ -1321,6 +1321,12 @@
         <ocil:test_action_ref>ocil:ssg-audit_rules_privileged_commands_unix_update_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-audit_rules_privileged_commands_useradd_ocil:questionnaire:1">
+      <ocil:title>Ensure auditd Collects Information on the Use of Privileged Commands - useradd</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-audit_rules_privileged_commands_useradd_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-audit_rules_privileged_commands_userhelper_ocil:questionnaire:1">
       <ocil:title>Ensure auditd Collects Information on the Use of Privileged Commands - userhelper</ocil:title>
       <ocil:actions>
@@ -1337,6 +1343,12 @@
       <ocil:title>Ensure auditd Collects Information on the Use of Privileged Commands - usernetctl</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-audit_rules_privileged_commands_usernetctl_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-audit_rules_session_events_ocil:questionnaire:1">
+      <ocil:title>Record Attempts to Alter Process and Session Initiation Information</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-audit_rules_session_events_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-audit_rules_session_events_btmp_ocil:questionnaire:1">
@@ -1853,6 +1865,18 @@
       <ocil:title>Ensure auditd Collects Changes to Cron Jobs - /var/spool/cron</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-audit_rules_var_spool_cron_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-audit_service_management_ocil:questionnaire:1">
+      <ocil:title>Configure auditing of systemctl executions</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-audit_service_management_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-audit_service_management_ppc64le_ocil:questionnaire:1">
+      <ocil:title>Configure auditing of systemctl executions (ppc64le)</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-audit_service_management_ppc64le_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-audit_sudo_log_events_ocil:questionnaire:1">
@@ -2717,6 +2741,12 @@
       <ocil:title>Enable FIPS Mode</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-enable_fips_mode_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-enable_gpgcheck_for_all_repositories_ocil:questionnaire:1">
+      <ocil:title>Ensure gpgcheck Is Enabled for All Package Repositories</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-enable_gpgcheck_for_all_repositories_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-encrypt_partitions_ocil:questionnaire:1">
@@ -10750,6 +10780,14 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-audit_rules_privileged_commands_useradd_action:testaction:1" question_ref="ocil:ssg-audit_rules_privileged_commands_useradd_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-audit_rules_privileged_commands_userhelper_action:testaction:1" question_ref="ocil:ssg-audit_rules_privileged_commands_userhelper_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
@@ -10767,6 +10805,14 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-audit_rules_privileged_commands_usernetctl_action:testaction:1" question_ref="ocil:ssg-audit_rules_privileged_commands_usernetctl_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-audit_rules_session_events_action:testaction:1" question_ref="ocil:ssg-audit_rules_session_events_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -11455,6 +11501,22 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-audit_rules_var_spool_cron_action:testaction:1" question_ref="ocil:ssg-audit_rules_var_spool_cron_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-audit_service_management_action:testaction:1" question_ref="ocil:ssg-audit_service_management_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-audit_service_management_ppc64le_action:testaction:1" question_ref="ocil:ssg-audit_service_management_ppc64le_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -12607,6 +12669,14 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-enable_fips_mode_action:testaction:1" question_ref="ocil:ssg-enable_fips_mode_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-enable_gpgcheck_for_all_repositories_action:testaction:1" question_ref="ocil:ssg-enable_gpgcheck_for_all_repositories_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -21383,7 +21453,7 @@ $ grep retry /etc/security/pwquality.conf
       <ocil:question_text>To check if pam_pwquality.so is enabled in system-auth, run the following command:
 $ grep pam_pwquality /etc/pam.d/system-auth
 The output should be similar to the following:
-password requisite pam_pwquality.so
+password required pam_pwquality.so
       Is it the case that pam_pwquality.so is not enabled in system-auth?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -23511,6 +23581,15 @@ $ sudo auditctl -l | grep unix_update
       Is it the case that the command does not return a line, or the line is commented out?
       </ocil:question_text>
     </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-audit_rules_privileged_commands_useradd_question:question:1">
+      <ocil:question_text>Verify that Red Hat Enterprise Linux 9 is configured to audit the execution of the "useradd" command with the following command:
+
+$ sudo auditctl -l | grep useradd
+
+-a always,exit -F path=/usr/bin/useradd -F perm=x -F auid&gt;=1000 -F auid!=unset -k privileged-useradd
+      Is it the case that the command does not return a line, or the line is commented out?
+      </ocil:question_text>
+    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-audit_rules_privileged_commands_userhelper_question:question:1">
       <ocil:question_text>Verify that Red Hat Enterprise Linux 9 is configured to audit the execution of the "userhelper" command with the following command:
 
@@ -23535,6 +23614,15 @@ following command:
 $ sudo grep usernetctl /etc/audit/audit.rules /etc/audit/rules.d/*
 It should return a relevant line in the audit rules.
       Is it the case that the command does not return a line, or the line is commented out?
+      </ocil:question_text>
+    </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-audit_rules_session_events_question:question:1">
+      <ocil:question_text>To determine if the system is configured to audit attempts to alter process
+and session initiation information, run the following command:
+$ sudo auditctl -l | grep -E '(/var/run/utmp|/var/log/btmp|/var/log/wtmp)'
+If the system is configured to watch these files, lines should be returned for
+each file specified (and with perm=wa for each).
+      Is it the case that there is not output?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-audit_rules_session_events_btmp_question:question:1">
@@ -24637,6 +24725,27 @@ $ sudo auditctl -l | grep /var/spool/cron
       Is it the case that command does not return a line, or the line is commented out?
       </ocil:question_text>
     </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-audit_service_management_question:question:1">
+      <ocil:question_text>To verify that the Audit is correctly configured according to recommended rules, check the content of the file with the following command:
+cat /etc/audit/rules.d/30-ospp-v42-7-service-management.rules
+The output has to be exactly as follows:
+## These rules watch for execution of the systemctl command by users.
+## Any use of systemctl to manage system services is audited.
+-a always,exit -F arch=b32 -S execve -F path=/usr/bin/systemctl -F perm=x -F auid&gt;=1000 -F auid!=unset -F key=service-management
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/systemctl -F perm=x -F auid&gt;=1000 -F auid!=unset -F key=service-management    
+      Is it the case that the file does not exist or the content differs?
+      </ocil:question_text>
+    </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-audit_service_management_ppc64le_question:question:1">
+      <ocil:question_text>To verify that the Audit is correctly configured according to recommended rules, check the content of the file with the following command:
+cat /etc/audit/rules.d/30-ospp-v42-7-service-management.rules
+The output has to be exactly as follows:
+## These rules watch for execution of the systemctl command by users.
+## Any use of systemctl to manage system services is audited.
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/systemctl -F perm=x -F auid&gt;=1000 -F auid!=unset -F key=service-management    
+      Is it the case that the file does not exist or the content differs?
+      </ocil:question_text>
+    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-audit_sudo_log_events_question:question:1">
       <ocil:question_text>
 Verify Red Hat Enterprise Linux 9 generates audit records for all events that affect "/var/log/sudo.log" with the following command:
@@ -25251,7 +25360,8 @@ card_drivers = ;
 /etc/pki/tls/openssl.cnf contains the [ crypto_policy ] section with the
 .include = /etc/crypto-policies/back-ends/opensslcnf.config directive:
 
-$ sudo grep '\.include\s* /etc/crypto-policies/back-ends/opensslcnf.config$' /etc/pki/tls/openssl.cnf.
+
+$ sudo grep '\.include\s*=\s*/etc/crypto-policies/back-ends/opensslcnf.config$' /etc/pki/tls/openssl.cnf.
       Is it the case that the OpenSSL config file doesn't contain the whole section,
 or the section doesn't contain the &lt;pre&gt;.include = /etc/crypto-policies/back-ends/opensslcnf.config&lt;/pre&gt; directive?
       </ocil:question_text>
@@ -26074,11 +26184,13 @@ If the log_group is "root" or is not set, the correct permissions are 0700, othe
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-disable_ctrlaltdel_burstaction_question:question:1">
-      <ocil:question_text>To ensure the system is configured to ignore the Ctrl-Alt-Del setting,
+      <ocil:question_text>
+To ensure the system is configured to ignore the Ctrl-Alt-Del setting,
 enter the following command:
-$ sudo grep -i ctrlaltdelburstaction /etc/systemd/system.conf
+$ sudo grep -iR CtrlAltDelBurstAction /etc/systemd/system.conf /etc/systemd/system.conf.d/*.conf
 The output should return:
-CtrlAltDelBurstAction=none
+/etc/systemd/system.conf.d/55-CtrlAltDel-BurstAction.conf:CtrlAltDelBurstAction=none
+Verify that the setting occurs in a [Manager] section.
       Is it the case that the system is configured to reboot when Ctrl-Alt-Del is pressed more than 7 times in 2 seconds.?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -26182,6 +26294,16 @@ cat /proc/sys/crypto/fips_enabled
 The output be must:
 1
       Is it the case that FIPS mode is not enabled?
+      </ocil:question_text>
+    </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-enable_gpgcheck_for_all_repositories_question:question:1">
+      <ocil:question_text>To determine whether dnf has been configured to disable
+gpgcheck for any repos, inspect all files in
+ and ensure the following does not appear in any
+sections:
+gpgcheck=0
+A value of 0 indicates that gpgcheck has been disabled for that repo.
+      Is it the case that GPG checking is disabled?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-encrypt_partitions_question:question:1">
@@ -26343,6 +26465,7 @@ stat: cannot stat `/etc/at.deny': No such file or directory
 Check the group-owner of each audit tool by running the following command:
 
 
+
 $ sudo stat -c "%G %n" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/rsyslogd /sbin/augenrules
 
 
@@ -26364,6 +26487,7 @@ root /sbin/augenrules
 Check the owner of each audit tool by running the following command:
 
 
+
 $ sudo stat -c "%U %n" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/rsyslogd /sbin/augenrules
 
 
@@ -26383,6 +26507,7 @@ root /sbin/augenrules
       <ocil:question_text>Verify the audit tools are protected from unauthorized access, deletion, or modification by checking the permissive mode.
 
 Check the octal permission of each audit tool by running the following command:
+
 
 
 $ sudo stat -c "%U %n" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/rsyslogd /sbin/augenrules
@@ -28404,7 +28529,8 @@ The command should not return any output.
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-grub2_password_question:question:1">
-      <ocil:question_text>First, check whether the password is defined in either /boot/grub2/user.cfg or
+      <ocil:question_text>
+First, check whether the password is defined in either /boot/grub2/user.cfg or
 /boot/grub2/grub.cfg.
 Run the following commands:
 $ sudo grep '^[\s]*GRUB2_PASSWORD=grub\.pbkdf2\.sha512.*$' /boot/grub2/user.cfg
@@ -28520,7 +28646,8 @@ If the command returns a line, it means that debug-shell service is being enable
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-grub2_uefi_admin_username_question:question:1">
-      <ocil:question_text>To verify the boot loader superuser account has been set, run the following
+      <ocil:question_text>
+To verify the boot loader superuser account has been set, run the following
 command:
 sudo grep -A1 "superusers" /boot/grub2/grub.cfg
 The output should show the following:
@@ -28532,7 +28659,8 @@ admin, or administrator and different from any other existing user name.
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-grub2_uefi_password_question:question:1">
-      <ocil:question_text>To verify the boot loader superuser password has been set, run the following command:
+      <ocil:question_text>
+To verify the boot loader superuser password has been set, run the following command:
 $ sudo grep "^[\s]*GRUB2_PASSWORD=grub\.pbkdf2\.sha512.*$" /boot/grub2/user.cfg
 The output should be similar to:
 GRUB2_PASSWORD=grub.pbkdf2.sha512.10000.C4E08AC72FBFF7E837FD267BFAD7AEB3D42DDC
@@ -35388,6 +35516,10 @@ The output should contain only those ciphers which are FIPS-approved.
       <ocil:question_text>To determine whether the SSH server includes configuration files from the right directory, run the following command:
 $ sudo grep -i '^Include' /etc/ssh/sshd_config
 If a line Include /etc/ssh/sshd_config.d/*.conf is returned, then the configuration file inclusion is set correctly.
+If the /etc/ssh/sshd_config.d/sshd_config_original.conf file exists, run the following command:
+$ sudo grep -i '^\s*Include' /etc/ssh/sshd_config.d/sshd_config_original.conf
+The command must not return a line that includes files from the /etc/ssh/sshd_config.d directory,
+such as Include /etc/ssh/sshd_config.d/*.conf.
       Is it the case that you don't include other configuration files from the main configuration file?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -36585,7 +36717,7 @@ enp6s0          ethernet  disconnected  --
 p2p-dev-wlp7s0  wifi-p2p  disconnected  --
 lo              loopback  unmanaged     --
 virbr0-nic      tun       unmanaged     --
-      Is it the case that a wireless interface is configured and has not been documented and approved by the Information System Security Officer (ISSO)?
+      Is it the case that a wireless interface is configured and has not been documented and approved by the information system security officer (ISSO)?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-xwindows_remove_packages_question:question:1">

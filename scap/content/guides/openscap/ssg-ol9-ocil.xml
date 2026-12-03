@@ -2,7 +2,7 @@
 <ocil:ocil xmlns:ocil="http://scap.nist.gov/schema/ocil/2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <ocil:generator>
     <ocil:product_name>build_shorthand.py from SCAP Security Guide</ocil:product_name>
-    <ocil:product_version>ssg: 0.1.82</ocil:product_version>
+    <ocil:product_version>ssg: 0.1.83</ocil:product_version>
     <ocil:schema_version>2.0</ocil:schema_version>
     <ocil:timestamp>2021-03-02T15:45:39</ocil:timestamp>
   </ocil:generator>
@@ -15449,6 +15449,7 @@ card_drivers = ;
 /etc/pki/tls/openssl.cnf contains the [ crypto_policy ] section with the
 .include = /etc/crypto-policies/back-ends/opensslcnf.config directive:
 
+
 $ sudo grep '\.include\s* /etc/crypto-policies/back-ends/opensslcnf.config$' /etc/pki/tls/openssl.cnf.
       Is it the case that the OpenSSL config file doesn't contain the whole section,
 or the section doesn't contain the &lt;pre&gt;.include = /etc/crypto-policies/back-ends/opensslcnf.config&lt;/pre&gt; directive?
@@ -16093,7 +16094,8 @@ If the log_group is "root" or is not set, the correct permissions are 0700, othe
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-disable_ctrlaltdel_burstaction_question:question:1">
-      <ocil:question_text>To ensure the system is configured to ignore the Ctrl-Alt-Del setting,
+      <ocil:question_text>
+To ensure the system is configured to ignore the Ctrl-Alt-Del setting,
 enter the following command:
 $ sudo grep -i ctrlaltdelburstaction /etc/systemd/system.conf
 The output should return:
@@ -16343,6 +16345,7 @@ stat: cannot stat `/etc/at.deny': No such file or directory
 Check the group-owner of each audit tool by running the following command:
 
 
+
 $ sudo stat -c "%G %n" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/rsyslogd /sbin/augenrules
 
 
@@ -16364,6 +16367,7 @@ root /sbin/augenrules
 Check the owner of each audit tool by running the following command:
 
 
+
 $ sudo stat -c "%U %n" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/rsyslogd /sbin/augenrules
 
 
@@ -16383,6 +16387,7 @@ root /sbin/augenrules
       <ocil:question_text>Verify the audit tools are protected from unauthorized access, deletion, or modification by checking the permissive mode.
 
 Check the octal permission of each audit tool by running the following command:
+
 
 
 $ sudo stat -c "%U %n" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/rsyslogd /sbin/augenrules
@@ -17971,7 +17976,8 @@ The command should not return any output.
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-grub2_password_question:question:1">
-      <ocil:question_text>First, check whether the password is defined in either /boot/grub2/user.cfg or
+      <ocil:question_text>
+First, check whether the password is defined in either /boot/grub2/user.cfg or
 /boot/grub2/grub.cfg.
 Run the following commands:
 $ sudo grep '^[\s]*GRUB2_PASSWORD=grub\.pbkdf2\.sha512.*$' /boot/grub2/user.cfg
@@ -21360,6 +21366,10 @@ If configured, this command should output the configuration.
       <ocil:question_text>To determine whether the SSH server includes configuration files from the right directory, run the following command:
 $ sudo grep -i '^Include' /etc/ssh/sshd_config
 If a line Include /etc/ssh/sshd_config.d/*.conf is returned, then the configuration file inclusion is set correctly.
+If the /etc/ssh/sshd_config.d/sshd_config_original.conf file exists, run the following command:
+$ sudo grep -i '^\s*Include' /etc/ssh/sshd_config.d/sshd_config_original.conf
+The command must not return a line that includes files from the /etc/ssh/sshd_config.d directory,
+such as Include /etc/ssh/sshd_config.d/*.conf.
       Is it the case that you don't include other configuration files from the main configuration file?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -22461,7 +22471,7 @@ enp6s0          ethernet  disconnected  --
 p2p-dev-wlp7s0  wifi-p2p  disconnected  --
 lo              loopback  unmanaged     --
 virbr0-nic      tun       unmanaged     --
-      Is it the case that a wireless interface is configured and has not been documented and approved by the Information System Security Officer (ISSO)?
+      Is it the case that a wireless interface is configured and has not been documented and approved by the information system security officer (ISSO)?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-xwindows_remove_packages_question:question:1">

@@ -2,7 +2,7 @@
 <ocil:ocil xmlns:ocil="http://scap.nist.gov/schema/ocil/2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <ocil:generator>
     <ocil:product_name>build_shorthand.py from SCAP Security Guide</ocil:product_name>
-    <ocil:product_version>ssg: 0.1.82</ocil:product_version>
+    <ocil:product_version>ssg: 0.1.83</ocil:product_version>
     <ocil:schema_version>2.0</ocil:schema_version>
     <ocil:timestamp>2021-03-02T15:45:39</ocil:timestamp>
   </ocil:generator>
@@ -577,12 +577,6 @@
         <ocil:test_action_ref>ocil:ssg-audit_privileged_commands_shutdown_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-audit_rules_cron_execution_ocil:questionnaire:1">
-      <ocil:title>Audit Any Script or Executable Called by Cron as Root or by Any Privileged User</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-audit_rules_cron_execution_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-audit_rules_dac_modification_chmod_ocil:questionnaire:1">
       <ocil:title>Record Events that Modify the System's Discretionary Access Controls - chmod</ocil:title>
       <ocil:actions>
@@ -769,6 +763,12 @@
         <ocil:test_action_ref>ocil:ssg-audit_rules_immutable_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-audit_rules_immutable_login_uids_ocil:questionnaire:1">
+      <ocil:title>Configure immutable Audit login UIDs</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-audit_rules_immutable_login_uids_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-audit_rules_kernel_module_loading_ocil:questionnaire:1">
       <ocil:title>Ensure auditd Collects Information on Kernel Module Loading and Unloading</ocil:title>
       <ocil:actions>
@@ -883,12 +883,6 @@
         <ocil:test_action_ref>ocil:ssg-audit_rules_privileged_commands_modprobe_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-audit_rules_privileged_commands_mount_ocil:questionnaire:1">
-      <ocil:title>Ensure auditd Collects Information on the Use of Privileged Commands - mount</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-audit_rules_privileged_commands_mount_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-audit_rules_privileged_commands_newgrp_ocil:questionnaire:1">
       <ocil:title>Ensure auditd Collects Information on the Use of Privileged Commands - newgrp</ocil:title>
       <ocil:actions>
@@ -905,12 +899,6 @@
       <ocil:title>Ensure auditd Collects Information on the Use of Privileged Commands - passwd</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-audit_rules_privileged_commands_passwd_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-audit_rules_privileged_commands_pkexec_ocil:questionnaire:1">
-      <ocil:title>Ensure auditd Collects Information on the Use of Privileged Commands - pkexec</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-audit_rules_privileged_commands_pkexec_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-audit_rules_privileged_commands_postdrop_ocil:questionnaire:1">
@@ -1225,16 +1213,16 @@
         <ocil:test_action_ref>ocil:ssg-audit_sudo_log_events_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-auditd_audispd_configure_sufficiently_large_partition_ocil:questionnaire:1">
-      <ocil:title>Configure a Sufficiently Large Partition for Audit Logs</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-auditd_audispd_configure_sufficiently_large_partition_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-auditd_audispd_syslog_plugin_activated_ocil:questionnaire:1">
       <ocil:title>Configure auditd to use audispd's syslog plugin</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-auditd_audispd_syslog_plugin_activated_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-auditd_data_disk_error_action_stig_ocil:questionnaire:1">
+      <ocil:title>Configure auditd Disk Error Action on Disk Error</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-auditd_data_disk_error_action_stig_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-auditd_data_retention_action_mail_acct_ocil:questionnaire:1">
@@ -1361,6 +1349,12 @@
       <ocil:title>Configure Time Service Maxpoll Interval</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-chronyd_or_ntpd_set_maxpoll_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-chronyd_or_ntpd_specify_multiple_servers_ocil:questionnaire:1">
+      <ocil:title>Specify Additional Remote NTP Servers</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-chronyd_or_ntpd_specify_multiple_servers_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-chronyd_run_as_chrony_user_ocil:questionnaire:1">
@@ -1597,6 +1591,12 @@
         <ocil:test_action_ref>ocil:ssg-dir_perms_world_writable_sticky_bits_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-dir_perms_world_writable_system_owned_ocil:questionnaire:1">
+      <ocil:title>Ensure All World-Writable Directories Are Owned by a System Account</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-dir_perms_world_writable_system_owned_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-dir_system_commands_group_root_owned_ocil:questionnaire:1">
       <ocil:title>Verify that system commands directories have root as a group owner</ocil:title>
       <ocil:actions>
@@ -1613,12 +1613,6 @@
       <ocil:title>Record Access Events to Audit Log Directory</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-directory_access_var_log_audit_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-directory_group_ownership_var_log_audit_ocil:questionnaire:1">
-      <ocil:title>System Audit Directories Must Be Group Owned By Root</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-directory_group_ownership_var_log_audit_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-directory_groupowner_etc_ipsecd_ocil:questionnaire:1">
@@ -1751,12 +1745,6 @@
       <ocil:title>Verify Permissions on SSH Server Config File</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-directory_permissions_sshd_config_d_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-directory_permissions_var_log_audit_ocil:questionnaire:1">
-      <ocil:title>System Audit Logs Must Have Mode 0750 or Less Permissive</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-directory_permissions_var_log_audit_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-disable_ctrlaltdel_burstaction_ocil:questionnaire:1">
@@ -2119,12 +2107,6 @@
         <ocil:test_action_ref>ocil:ssg-file_groupowner_var_log_messages_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-file_groupownership_audit_configuration_ocil:questionnaire:1">
-      <ocil:title>Audit Configuration Files Must Be Owned By Group root</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-file_groupownership_audit_configuration_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-file_groupownership_home_directories_ocil:questionnaire:1">
       <ocil:title>All Interactive User Home Directories Must Be Group-Owned By The Primary Group</ocil:title>
       <ocil:actions>
@@ -2341,12 +2323,6 @@
         <ocil:test_action_ref>ocil:ssg-file_owner_var_log_messages_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-file_ownership_audit_configuration_ocil:questionnaire:1">
-      <ocil:title>Audit Configuration Files Must Be Owned By Root</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-file_ownership_audit_configuration_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-file_ownership_binary_dirs_ocil:questionnaire:1">
       <ocil:title>Verify that System Executables Have Root Ownership</ocil:title>
       <ocil:actions>
@@ -2377,12 +2353,6 @@
         <ocil:test_action_ref>ocil:ssg-file_ownership_var_log_audit_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-file_ownership_var_log_audit_stig_ocil:questionnaire:1">
-      <ocil:title>System Audit Logs Must Be Owned By Root</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-file_ownership_var_log_audit_stig_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-file_permission_user_init_files_ocil:questionnaire:1">
       <ocil:title>Ensure All User Initialization Files Have Mode 0740 Or Less Permissive</ocil:title>
       <ocil:actions>
@@ -2399,12 +2369,6 @@
       <ocil:title>Verify Permissions on /etc/at.allow file</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-file_permissions_at_allow_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-file_permissions_audit_configuration_ocil:questionnaire:1">
-      <ocil:title>Audit Configuration Files Permissions are 640 or More Restrictive</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-file_permissions_audit_configuration_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-file_permissions_backup_etc_group_ocil:questionnaire:1">
@@ -2465,12 +2429,6 @@
       <ocil:title>Verify Permissions on cron.monthly</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-file_permissions_cron_monthly_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-file_permissions_cron_not_modified_ocil:questionnaire:1">
-      <ocil:title>Verify Permissions on Cron Configuration Files Are Not Modified</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-file_permissions_cron_not_modified_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-file_permissions_cron_weekly_ocil:questionnaire:1">
@@ -2593,12 +2551,6 @@
         <ocil:test_action_ref>ocil:ssg-file_permissions_sshd_config_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-file_permissions_sshd_config_not_modified_ocil:questionnaire:1">
-      <ocil:title>Verify Permissions on SSH Server Configuration Files Are Not Modified</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-file_permissions_sshd_config_not_modified_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-file_permissions_sshd_drop_in_config_ocil:questionnaire:1">
       <ocil:title>Verify Permissions on SSH Server Config File</ocil:title>
       <ocil:actions>
@@ -2669,12 +2621,6 @@
       <ocil:title>Verify Permissions on /var/log/messages File</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-file_permissions_var_log_messages_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-fips_crypto_subpolicy_ocil:questionnaire:1">
-      <ocil:title>FIPS Must Use a Supported Subpolicy</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-fips_crypto_subpolicy_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-firewalld-backend_ocil:questionnaire:1">
@@ -2909,6 +2855,12 @@
       <ocil:title>The Installed Operating System Is Vendor Supported</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-installed_OS_is_vendor_supported_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-kerberos_disable_no_keytab_ocil:questionnaire:1">
+      <ocil:title>Disable Kerberos by removing host keytab</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-kerberos_disable_no_keytab_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-kernel_config_acpi_custom_method_ocil:questionnaire:1">
@@ -3265,6 +3217,12 @@
         <ocil:test_action_ref>ocil:ssg-kernel_config_x86_vsyscall_emulation_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-kernel_module_atm_disabled_ocil:questionnaire:1">
+      <ocil:title>Disable ATM Support</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-kernel_module_atm_disabled_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-kernel_module_bluetooth_disabled_ocil:questionnaire:1">
       <ocil:title>Disable Bluetooth Kernel Module</ocil:title>
       <ocil:actions>
@@ -3275,6 +3233,12 @@
       <ocil:title>Disable CAN Support</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-kernel_module_can_disabled_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-kernel_module_cramfs_disabled_ocil:questionnaire:1">
+      <ocil:title>Disable Mounting of cramfs</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-kernel_module_cramfs_disabled_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-kernel_module_sctp_disabled_ocil:questionnaire:1">
@@ -3655,12 +3619,6 @@
         <ocil:test_action_ref>ocil:ssg-package_ftp_removed_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-package_gdm_removed_ocil:questionnaire:1">
-      <ocil:title>Remove the GDM Package Group</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-package_gdm_removed_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-package_gnutls-utils_installed_ocil:questionnaire:1">
       <ocil:title>Ensure gnutls-utils is installed</ocil:title>
       <ocil:actions>
@@ -3775,6 +3733,12 @@
         <ocil:test_action_ref>ocil:ssg-package_postfix_installed_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-package_rng-tools_installed_ocil:questionnaire:1">
+      <ocil:title>Install rng-tools Package</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-package_rng-tools_installed_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-package_rsyslog-gnutls_installed_ocil:questionnaire:1">
       <ocil:title>Ensure rsyslog-gnutls is installed</ocil:title>
       <ocil:actions>
@@ -3791,6 +3755,18 @@
       <ocil:title>The s-nail Package Is Installed</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-package_s-nail_installed_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-package_sendmail_removed_ocil:questionnaire:1">
+      <ocil:title>Uninstall Sendmail Package</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-package_sendmail_removed_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-package_sequoia-sq_installed_ocil:questionnaire:1">
+      <ocil:title>Install sequoia-sq Package</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-package_sequoia-sq_installed_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-package_setroubleshoot-plugins_removed_ocil:questionnaire:1">
@@ -3980,6 +3956,12 @@
         <ocil:test_action_ref>ocil:ssg-rootfiles_configured_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-rpm_verify_crypto_policies_ocil:questionnaire:1">
+      <ocil:title>Verify crypto-policies with RPM</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-rpm_verify_crypto_policies_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-rpm_verify_hashes_ocil:questionnaire:1">
       <ocil:title>Verify File Hashes with RPM</ocil:title>
       <ocil:actions>
@@ -4050,24 +4032,6 @@
       <ocil:title>Ensure rsyslog Does Not Accept Remote Messages Unless Acting As Log Server</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-rsyslog_nolisten_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-rsyslog_omfwd_authmode_ocil:questionnaire:1">
-      <ocil:title>Ensure Rsyslog omfwd Action Authenticates Remote Logging Server</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-rsyslog_omfwd_authmode_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-rsyslog_omfwd_streamdriver_ocil:questionnaire:1">
-      <ocil:title>Ensure Rsyslog omfwd Action Defines Explicit TLS Stream Driver</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-rsyslog_omfwd_streamdriver_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-rsyslog_omfwd_tls_ocil:questionnaire:1">
-      <ocil:title>Ensure Rsyslog omfwd Action Enables TLS Encryption</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-rsyslog_omfwd_tls_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-rsyslog_remote_access_monitoring_ocil:questionnaire:1">
@@ -4166,6 +4130,12 @@
         <ocil:test_action_ref>ocil:ssg-securetty_root_login_console_only_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-security_patches_up_to_date_ocil:questionnaire:1">
+      <ocil:title>Ensure Software Patches Installed</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-security_patches_up_to_date_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-selinux_all_devicefiles_labeled_ocil:questionnaire:1">
       <ocil:title>Ensure No Device Files are Unlabeled by SELinux</ocil:title>
       <ocil:actions>
@@ -4176,12 +4146,6 @@
       <ocil:title>Ensure No Daemons are Unconfined by SELinux</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-selinux_confinement_of_daemons_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-selinux_context_elevation_for_sudo_ocil:questionnaire:1">
-      <ocil:title>Elevate The SELinux Context When An Administrator Calls The Sudo Command</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-selinux_context_elevation_for_sudo_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-selinux_policytype_ocil:questionnaire:1">
@@ -4266,6 +4230,12 @@
       <ocil:title>Enable the pcscd Service</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-service_pcscd_enabled_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-service_rngd_enabled_ocil:questionnaire:1">
+      <ocil:title>Enable the Hardware RNG Entropy Gatherer Service</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-service_rngd_enabled_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-service_rsyncd_disabled_ocil:questionnaire:1">
@@ -4374,12 +4344,6 @@
       <ocil:title>Configure SNMP Service to Use Only SNMPv3 or Newer</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-snmpd_use_newer_protocol_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-socket_pcscd_enabled_ocil:questionnaire:1">
-      <ocil:title>Enable the pcscd Socket</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-socket_pcscd_enabled_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-ssh_client_rekey_limit_ocil:questionnaire:1">
@@ -5006,12 +4970,6 @@
         <ocil:test_action_ref>ocil:ssg-sysctl_net_ipv4_ip_local_port_range_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
-    <ocil:questionnaire id="ocil:ssg-sysctl_net_ipv4_tcp_invalid_ratelimit_ocil:questionnaire:1">
-      <ocil:title>Configure Kernel to Rate Limit Sending of Duplicate TCP Acknowledgments</ocil:title>
-      <ocil:actions>
-        <ocil:test_action_ref>ocil:ssg-sysctl_net_ipv4_tcp_invalid_ratelimit_action:testaction:1</ocil:test_action_ref>
-      </ocil:actions>
-    </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-sysctl_net_ipv4_tcp_rfc1337_ocil:questionnaire:1">
       <ocil:title>Enable Kernel Parameter to Use TCP RFC 1337 on IPv4 Interfaces</ocil:title>
       <ocil:actions>
@@ -5144,6 +5102,12 @@
         <ocil:test_action_ref>ocil:ssg-sysctl_user_max_user_namespaces_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-sysctl_user_max_user_namespaces_no_remediation_ocil:questionnaire:1">
+      <ocil:title>Disable the use of user namespaces</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-sysctl_user_max_user_namespaces_no_remediation_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-sysctl_vm_mmap_min_addr_ocil:questionnaire:1">
       <ocil:title>Prevent applications from mapping low portion of virtual memory</ocil:title>
       <ocil:actions>
@@ -5214,6 +5178,12 @@
       <ocil:title>Deactivate Wireless Network Interfaces</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-wireless_disable_interfaces_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-xwindows_remove_packages_ocil:questionnaire:1">
+      <ocil:title>Disable graphical user interface</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-xwindows_remove_packages_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-xwindows_runlevel_target_ocil:questionnaire:1">
@@ -5984,14 +5954,6 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-audit_rules_cron_execution_action:testaction:1" question_ref="ocil:ssg-audit_rules_cron_execution_question:question:1">
-      <ocil:when_true>
-        <ocil:result>PASS</ocil:result>
-      </ocil:when_true>
-      <ocil:when_false>
-        <ocil:result>FAIL</ocil:result>
-      </ocil:when_false>
-    </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-audit_rules_dac_modification_chmod_action:testaction:1" question_ref="ocil:ssg-audit_rules_dac_modification_chmod_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
@@ -6240,6 +6202,14 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-audit_rules_immutable_login_uids_action:testaction:1" question_ref="ocil:ssg-audit_rules_immutable_login_uids_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-audit_rules_kernel_module_loading_action:testaction:1" question_ref="ocil:ssg-audit_rules_kernel_module_loading_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
@@ -6392,14 +6362,6 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-audit_rules_privileged_commands_mount_action:testaction:1" question_ref="ocil:ssg-audit_rules_privileged_commands_mount_question:question:1">
-      <ocil:when_true>
-        <ocil:result>PASS</ocil:result>
-      </ocil:when_true>
-      <ocil:when_false>
-        <ocil:result>FAIL</ocil:result>
-      </ocil:when_false>
-    </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-audit_rules_privileged_commands_newgrp_action:testaction:1" question_ref="ocil:ssg-audit_rules_privileged_commands_newgrp_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
@@ -6417,14 +6379,6 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-audit_rules_privileged_commands_passwd_action:testaction:1" question_ref="ocil:ssg-audit_rules_privileged_commands_passwd_question:question:1">
-      <ocil:when_true>
-        <ocil:result>PASS</ocil:result>
-      </ocil:when_true>
-      <ocil:when_false>
-        <ocil:result>FAIL</ocil:result>
-      </ocil:when_false>
-    </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-audit_rules_privileged_commands_pkexec_action:testaction:1" question_ref="ocil:ssg-audit_rules_privileged_commands_pkexec_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -6848,7 +6802,7 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-auditd_audispd_configure_sufficiently_large_partition_action:testaction:1" question_ref="ocil:ssg-auditd_audispd_configure_sufficiently_large_partition_question:question:1">
+    <ocil:boolean_question_test_action id="ocil:ssg-auditd_audispd_syslog_plugin_activated_action:testaction:1" question_ref="ocil:ssg-auditd_audispd_syslog_plugin_activated_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -6856,7 +6810,7 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-auditd_audispd_syslog_plugin_activated_action:testaction:1" question_ref="ocil:ssg-auditd_audispd_syslog_plugin_activated_question:question:1">
+    <ocil:boolean_question_test_action id="ocil:ssg-auditd_data_disk_error_action_stig_action:testaction:1" question_ref="ocil:ssg-auditd_data_disk_error_action_stig_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -7025,6 +6979,14 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-chronyd_or_ntpd_set_maxpoll_action:testaction:1" question_ref="ocil:ssg-chronyd_or_ntpd_set_maxpoll_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-chronyd_or_ntpd_specify_multiple_servers_action:testaction:1" question_ref="ocil:ssg-chronyd_or_ntpd_specify_multiple_servers_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -7344,6 +7306,14 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-dir_perms_world_writable_system_owned_action:testaction:1" question_ref="ocil:ssg-dir_perms_world_writable_system_owned_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-dir_system_commands_group_root_owned_action:testaction:1" question_ref="ocil:ssg-dir_system_commands_group_root_owned_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
@@ -7361,14 +7331,6 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-directory_access_var_log_audit_action:testaction:1" question_ref="ocil:ssg-directory_access_var_log_audit_question:question:1">
-      <ocil:when_true>
-        <ocil:result>PASS</ocil:result>
-      </ocil:when_true>
-      <ocil:when_false>
-        <ocil:result>FAIL</ocil:result>
-      </ocil:when_false>
-    </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-directory_group_ownership_var_log_audit_action:testaction:1" question_ref="ocil:ssg-directory_group_ownership_var_log_audit_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -7545,14 +7507,6 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-directory_permissions_sshd_config_d_action:testaction:1" question_ref="ocil:ssg-directory_permissions_sshd_config_d_question:question:1">
-      <ocil:when_true>
-        <ocil:result>PASS</ocil:result>
-      </ocil:when_true>
-      <ocil:when_false>
-        <ocil:result>FAIL</ocil:result>
-      </ocil:when_false>
-    </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-directory_permissions_var_log_audit_action:testaction:1" question_ref="ocil:ssg-directory_permissions_var_log_audit_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -8040,14 +7994,6 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-file_groupownership_audit_configuration_action:testaction:1" question_ref="ocil:ssg-file_groupownership_audit_configuration_question:question:1">
-      <ocil:when_true>
-        <ocil:result>PASS</ocil:result>
-      </ocil:when_true>
-      <ocil:when_false>
-        <ocil:result>FAIL</ocil:result>
-      </ocil:when_false>
-    </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-file_groupownership_home_directories_action:testaction:1" question_ref="ocil:ssg-file_groupownership_home_directories_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
@@ -8336,14 +8282,6 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-file_ownership_audit_configuration_action:testaction:1" question_ref="ocil:ssg-file_ownership_audit_configuration_question:question:1">
-      <ocil:when_true>
-        <ocil:result>PASS</ocil:result>
-      </ocil:when_true>
-      <ocil:when_false>
-        <ocil:result>FAIL</ocil:result>
-      </ocil:when_false>
-    </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-file_ownership_binary_dirs_action:testaction:1" question_ref="ocil:ssg-file_ownership_binary_dirs_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
@@ -8384,14 +8322,6 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-file_ownership_var_log_audit_stig_action:testaction:1" question_ref="ocil:ssg-file_ownership_var_log_audit_stig_question:question:1">
-      <ocil:when_true>
-        <ocil:result>PASS</ocil:result>
-      </ocil:when_true>
-      <ocil:when_false>
-        <ocil:result>FAIL</ocil:result>
-      </ocil:when_false>
-    </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-file_permission_user_init_files_action:testaction:1" question_ref="ocil:ssg-file_permission_user_init_files_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
@@ -8409,14 +8339,6 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-file_permissions_at_allow_action:testaction:1" question_ref="ocil:ssg-file_permissions_at_allow_question:question:1">
-      <ocil:when_true>
-        <ocil:result>PASS</ocil:result>
-      </ocil:when_true>
-      <ocil:when_false>
-        <ocil:result>FAIL</ocil:result>
-      </ocil:when_false>
-    </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-file_permissions_audit_configuration_action:testaction:1" question_ref="ocil:ssg-file_permissions_audit_configuration_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -8497,14 +8419,6 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-file_permissions_cron_monthly_action:testaction:1" question_ref="ocil:ssg-file_permissions_cron_monthly_question:question:1">
-      <ocil:when_true>
-        <ocil:result>PASS</ocil:result>
-      </ocil:when_true>
-      <ocil:when_false>
-        <ocil:result>FAIL</ocil:result>
-      </ocil:when_false>
-    </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-file_permissions_cron_not_modified_action:testaction:1" question_ref="ocil:ssg-file_permissions_cron_not_modified_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -8672,14 +8586,6 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-file_permissions_sshd_config_not_modified_action:testaction:1" question_ref="ocil:ssg-file_permissions_sshd_config_not_modified_question:question:1">
-      <ocil:when_true>
-        <ocil:result>PASS</ocil:result>
-      </ocil:when_true>
-      <ocil:when_false>
-        <ocil:result>FAIL</ocil:result>
-      </ocil:when_false>
-    </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-file_permissions_sshd_drop_in_config_action:testaction:1" question_ref="ocil:ssg-file_permissions_sshd_drop_in_config_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
@@ -8769,14 +8675,6 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-file_permissions_var_log_messages_action:testaction:1" question_ref="ocil:ssg-file_permissions_var_log_messages_question:question:1">
-      <ocil:when_true>
-        <ocil:result>PASS</ocil:result>
-      </ocil:when_true>
-      <ocil:when_false>
-        <ocil:result>FAIL</ocil:result>
-      </ocil:when_false>
-    </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-fips_crypto_subpolicy_action:testaction:1" question_ref="ocil:ssg-fips_crypto_subpolicy_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -9089,6 +8987,14 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-installed_OS_is_vendor_supported_action:testaction:1" question_ref="ocil:ssg-installed_OS_is_vendor_supported_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-kerberos_disable_no_keytab_action:testaction:1" question_ref="ocil:ssg-kerberos_disable_no_keytab_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -9568,6 +9474,14 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-kernel_module_atm_disabled_action:testaction:1" question_ref="ocil:ssg-kernel_module_atm_disabled_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-kernel_module_bluetooth_disabled_action:testaction:1" question_ref="ocil:ssg-kernel_module_bluetooth_disabled_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
@@ -9577,6 +9491,14 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-kernel_module_can_disabled_action:testaction:1" question_ref="ocil:ssg-kernel_module_can_disabled_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-kernel_module_cramfs_disabled_action:testaction:1" question_ref="ocil:ssg-kernel_module_cramfs_disabled_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -10088,14 +10010,6 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-package_gdm_removed_action:testaction:1" question_ref="ocil:ssg-package_gdm_removed_question:question:1">
-      <ocil:when_true>
-        <ocil:result>PASS</ocil:result>
-      </ocil:when_true>
-      <ocil:when_false>
-        <ocil:result>FAIL</ocil:result>
-      </ocil:when_false>
-    </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-package_gnutls-utils_installed_action:testaction:1" question_ref="ocil:ssg-package_gnutls-utils_installed_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
@@ -10248,6 +10162,14 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-package_rng-tools_installed_action:testaction:1" question_ref="ocil:ssg-package_rng-tools_installed_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-package_rsyslog-gnutls_installed_action:testaction:1" question_ref="ocil:ssg-package_rsyslog-gnutls_installed_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
@@ -10265,6 +10187,22 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-package_s-nail_installed_action:testaction:1" question_ref="ocil:ssg-package_s-nail_installed_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-package_sendmail_removed_action:testaction:1" question_ref="ocil:ssg-package_sendmail_removed_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-package_sequoia-sq_installed_action:testaction:1" question_ref="ocil:ssg-package_sequoia-sq_installed_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -10520,6 +10458,14 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-rpm_verify_crypto_policies_action:testaction:1" question_ref="ocil:ssg-rpm_verify_crypto_policies_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-rpm_verify_hashes_action:testaction:1" question_ref="ocil:ssg-rpm_verify_hashes_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
@@ -10609,30 +10555,6 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-rsyslog_nolisten_action:testaction:1" question_ref="ocil:ssg-rsyslog_nolisten_question:question:1">
-      <ocil:when_true>
-        <ocil:result>PASS</ocil:result>
-      </ocil:when_true>
-      <ocil:when_false>
-        <ocil:result>FAIL</ocil:result>
-      </ocil:when_false>
-    </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-rsyslog_omfwd_authmode_action:testaction:1" question_ref="ocil:ssg-rsyslog_omfwd_authmode_question:question:1">
-      <ocil:when_true>
-        <ocil:result>PASS</ocil:result>
-      </ocil:when_true>
-      <ocil:when_false>
-        <ocil:result>FAIL</ocil:result>
-      </ocil:when_false>
-    </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-rsyslog_omfwd_streamdriver_action:testaction:1" question_ref="ocil:ssg-rsyslog_omfwd_streamdriver_question:question:1">
-      <ocil:when_true>
-        <ocil:result>PASS</ocil:result>
-      </ocil:when_true>
-      <ocil:when_false>
-        <ocil:result>FAIL</ocil:result>
-      </ocil:when_false>
-    </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-rsyslog_omfwd_tls_action:testaction:1" question_ref="ocil:ssg-rsyslog_omfwd_tls_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -10768,6 +10690,14 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-security_patches_up_to_date_action:testaction:1" question_ref="ocil:ssg-security_patches_up_to_date_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-selinux_all_devicefiles_labeled_action:testaction:1" question_ref="ocil:ssg-selinux_all_devicefiles_labeled_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
@@ -10777,14 +10707,6 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-selinux_confinement_of_daemons_action:testaction:1" question_ref="ocil:ssg-selinux_confinement_of_daemons_question:question:1">
-      <ocil:when_true>
-        <ocil:result>PASS</ocil:result>
-      </ocil:when_true>
-      <ocil:when_false>
-        <ocil:result>FAIL</ocil:result>
-      </ocil:when_false>
-    </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-selinux_context_elevation_for_sudo_action:testaction:1" question_ref="ocil:ssg-selinux_context_elevation_for_sudo_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -10897,6 +10819,14 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-service_pcscd_enabled_action:testaction:1" question_ref="ocil:ssg-service_pcscd_enabled_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-service_rngd_enabled_action:testaction:1" question_ref="ocil:ssg-service_rngd_enabled_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -11041,14 +10971,6 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-snmpd_use_newer_protocol_action:testaction:1" question_ref="ocil:ssg-snmpd_use_newer_protocol_question:question:1">
-      <ocil:when_true>
-        <ocil:result>PASS</ocil:result>
-      </ocil:when_true>
-      <ocil:when_false>
-        <ocil:result>FAIL</ocil:result>
-      </ocil:when_false>
-    </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-socket_pcscd_enabled_action:testaction:1" question_ref="ocil:ssg-socket_pcscd_enabled_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -11888,14 +11810,6 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
-    <ocil:boolean_question_test_action id="ocil:ssg-sysctl_net_ipv4_tcp_invalid_ratelimit_action:testaction:1" question_ref="ocil:ssg-sysctl_net_ipv4_tcp_invalid_ratelimit_question:question:1">
-      <ocil:when_true>
-        <ocil:result>PASS</ocil:result>
-      </ocil:when_true>
-      <ocil:when_false>
-        <ocil:result>FAIL</ocil:result>
-      </ocil:when_false>
-    </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-sysctl_net_ipv4_tcp_rfc1337_action:testaction:1" question_ref="ocil:ssg-sysctl_net_ipv4_tcp_rfc1337_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
@@ -12072,6 +11986,14 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-sysctl_user_max_user_namespaces_no_remediation_action:testaction:1" question_ref="ocil:ssg-sysctl_user_max_user_namespaces_no_remediation_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-sysctl_vm_mmap_min_addr_action:testaction:1" question_ref="ocil:ssg-sysctl_vm_mmap_min_addr_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
@@ -12161,6 +12083,14 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-wireless_disable_interfaces_action:testaction:1" question_ref="ocil:ssg-wireless_disable_interfaces_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-xwindows_remove_packages_action:testaction:1" question_ref="ocil:ssg-xwindows_remove_packages_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -13287,19 +13217,6 @@ $ sudo auditctl -l | grep shutdown
       Is it the case that the command does not return a line, or the line is commented out?
       </ocil:question_text>
     </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-audit_rules_cron_execution_question:question:1">
-      <ocil:question_text>Verify Oracle Linux 10 is configured to audit the execution of any system call made by cron as root or by any privileged user with the following command:
-
-$ sudo auditctl -l | grep crond_t
--a always,exit -F arch=b64 -S execve -F subj_type=crond_t -F euid=0 -k cron_exec
--a always,exit -F arch=b32 -S execve -F subj_type=crond_t -F euid=0 -k cron_exec
--a always,exit -F arch=b64 -S execve -F subj_type=crond_t -F auid&gt;=1000 -F auid!=unset -k cron_exec
--a always,exit -F arch=b32 -S execve -F subj_type=crond_t -F auid&gt;=1000 -F auid!=unset -k cron_exec
-
-If this command does not return the expected output, or the lines are commented out, this is a finding.
-      Is it the case that the command does not return the expected output, or the lines are commented out?
-      </ocil:question_text>
-    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-audit_rules_dac_modification_chmod_question:question:1">
       <ocil:question_text>To determine if the system is configured to audit calls to the
 chmod system call, run the following command:
@@ -13579,6 +13496,21 @@ $ sudo grep "^\s*[^#]" /etc/audit/audit.rules | tail -1
       Is it the case that the audit system is not set to be immutable by adding the "-e 2" option to the end of "/etc/audit/audit.rules"?
       </ocil:question_text>
     </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-audit_rules_immutable_login_uids_question:question:1">
+      <ocil:question_text>To determine if the system is configured to make login UIDs immutable, run
+one of the following commands.
+If the auditd daemon is configured to use the
+augenrules program to read audit rules during daemon startup (the
+default), run the following:
+sudo grep immutable /etc/audit/rules.d/*.rules
+If the auditd daemon is configured to use the auditctl
+utility to read audit rules during daemon startup, run the following command:
+sudo grep immutable /etc/audit/audit.rules
+The following line should be returned:
+--loginuid-immutable
+      Is it the case that the system is not configured to make login UIDs immutable?
+      </ocil:question_text>
+    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-audit_rules_kernel_module_loading_question:question:1">
       <ocil:question_text>To determine if the system is configured to audit calls to the
 init_module system call, run the following command:
@@ -13628,7 +13560,11 @@ Verify Oracle Linux 10 generates audit records for all events that affect "" wit
 
 $ sudo auditctl -l | grep 
 
--w  -p wa -k logins
+
+
+
+-a always,exit -F arch=b32 -F path= -F perm=wa -F key=logins
+-a always,exit -F arch=b64 -F path= -F perm=wa -F key=logins
       Is it the case that the command does not return a line, or the line is commented out?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -13638,7 +13574,11 @@ Verify Oracle Linux 10 generates audit records for all events that affect "/var/
 
 $ sudo auditctl -l | grep /var/log/lastlog
 
--w /var/log/lastlog -p wa -k logins
+
+
+
+-a always,exit -F arch=b32 -F path=/var/log/lastlog -F perm=wa -F key=logins
+-a always,exit -F arch=b64 -F path=/var/log/lastlog -F perm=wa -F key=logins
       Is it the case that the command does not return a line, or the line is commented out?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -13648,7 +13588,11 @@ Verify Oracle Linux 10 generates audit records for all events that affect "/var/
 
 $ sudo auditctl -l | grep /var/log/tallylog
 
--w /var/log/tallylog -p wa -k logins
+
+
+
+-a always,exit -F arch=b32 -F path=/var/log/tallylog -F perm=wa -F key=logins
+-a always,exit -F arch=b64 -F path=/var/log/tallylog -F perm=wa -F key=logins
       Is it the case that the command does not return a line, or the line is commented out?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -13658,7 +13602,11 @@ Verify Oracle Linux 10 generates audit records for all events that affect "/etc/
 
 $ sudo auditctl -l | grep /etc/selinux/
 
--w /etc/selinux/ -p wa -k MAC-policy
+
+
+
+-a always,exit -F arch=b32 -F dir=/etc/selinux/ -F perm=wa -F key=MAC-policy
+-a always,exit -F arch=b64 -F dir=/etc/selinux/ -F perm=wa -F key=MAC-policy
       Is it the case that the system is not configured to audit attempts to change files within the /etc/selinux directory?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -13776,15 +13724,6 @@ It should return a relevant line in the audit rules.
       Is it the case that the command does not return a line, or the line is commented out?
       </ocil:question_text>
     </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-audit_rules_privileged_commands_mount_question:question:1">
-      <ocil:question_text>Verify that Oracle Linux 10 is configured to audit the execution of the "mount" command with the following command:
-
-$ sudo auditctl -l | grep mount
-
--a always,exit -F path=/usr/bin/mount -F perm=x -F auid&gt;=1000 -F auid!=unset -k privileged-mount
-      Is it the case that the command does not return a line, or the line is commented out?
-      </ocil:question_text>
-    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-audit_rules_privileged_commands_newgrp_question:question:1">
       <ocil:question_text>Verify that Oracle Linux 10 is configured to audit the execution of the "newgrp" command with the following command:
 
@@ -13809,15 +13748,6 @@ $ sudo auditctl -l | grep pam_timestamp_check
 $ sudo auditctl -l | grep passwd
 
 -a always,exit -F path=/usr/bin/passwd -F perm=x -F auid&gt;=1000 -F auid!=unset -k privileged-passwd
-      Is it the case that the command does not return a line, or the line is commented out?
-      </ocil:question_text>
-    </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-audit_rules_privileged_commands_pkexec_question:question:1">
-      <ocil:question_text>Verify that Oracle Linux 10 is configured to audit the execution of the "pkexec" command with the following command:
-
-$ sudo auditctl -l | grep pkexec
-
--a always,exit -F path=/usr/bin/pkexec -F perm=x -F auid&gt;=1000 -F auid!=unset -k privileged-pkexec
       Is it the case that the command does not return a line, or the line is commented out?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -13954,7 +13884,11 @@ Verify Oracle Linux 10 generates audit records for all events that affect "/var/
 
 $ sudo auditctl -l | grep /var/log/btmp
 
--w /var/log/btmp -p wa -k session
+
+
+
+-a always,exit -F arch=b32 -F path=/var/log/btmp -F perm=wa -F key=session
+-a always,exit -F arch=b64 -F path=/var/log/btmp -F perm=wa -F key=session
       Is it the case that Audit rule is not present?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -13964,7 +13898,11 @@ Verify Oracle Linux 10 generates audit records for all events that affect "/var/
 
 $ sudo auditctl -l | grep /var/run/utmp
 
--w /var/run/utmp -p wa -k session
+
+
+
+-a always,exit -F arch=b32 -F path=/var/run/utmp -F perm=wa -F key=session
+-a always,exit -F arch=b64 -F path=/var/run/utmp -F perm=wa -F key=session
       Is it the case that Audit rule is not present?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -13974,7 +13912,11 @@ Verify Oracle Linux 10 generates audit records for all events that affect "/var/
 
 $ sudo auditctl -l | grep /var/log/wtmp
 
--w /var/log/wtmp -p wa -k session
+
+
+
+-a always,exit -F arch=b32 -F path=/var/log/wtmp -F perm=wa -F key=session
+-a always,exit -F arch=b64 -F path=/var/log/wtmp -F perm=wa -F key=session
       Is it the case that Audit rule is not present?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -13984,7 +13926,11 @@ Verify Oracle Linux 10 generates audit records for all events that affect "/etc/
 
 $ sudo auditctl -l | grep /etc/sudoers
 
--w /etc/sudoers -p wa -k actions
+
+
+
+-a always,exit -F arch=b32 -F path=/etc/sudoers -F perm=wa -F key=actions
+-a always,exit -F arch=b64 -F path=/etc/sudoers -F perm=wa -F key=actions
       Is it the case that the command does not return a line, or the line is commented out?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -13994,7 +13940,11 @@ Verify Oracle Linux 10 generates audit records for all events that affect "/etc/
 
 $ sudo auditctl -l | grep /etc/sudoers.d/
 
--w /etc/sudoers.d/ -p wa -k actions
+
+
+
+-a always,exit -F arch=b32 -F dir=/etc/sudoers.d/ -F perm=wa -F key=actions
+-a always,exit -F arch=b64 -F dir=/etc/sudoers.d/ -F perm=wa -F key=actions
       Is it the case that the command does not return a line, or the line is commented out?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -14021,7 +13971,11 @@ Verify Oracle Linux 10 generates audit records for all events that affect "/etc/
 
 $ sudo auditctl -l | grep /etc/sudoers
 
--w /etc/sudoers -p wa -k actions
+
+
+
+-a always,exit -F arch=b32 -F path=/etc/sudoers -F perm=wa -F key=actions
+-a always,exit -F arch=b64 -F path=/etc/sudoers -F perm=wa -F key=actions
 
 
 
@@ -14029,7 +13983,11 @@ Verify Oracle Linux 10 generates audit records for all events that affect "/etc/
 
 $ sudo auditctl -l | grep /etc/sudoers.d/
 
--w /etc/sudoers.d/ -p wa -k actions
+
+
+
+-a always,exit -F arch=b32 -F dir=/etc/sudoers.d/ -F perm=wa -F key=actions
+-a always,exit -F arch=b64 -F dir=/etc/sudoers.d/ -F perm=wa -F key=actions
       Is it the case that there is not output?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -14086,7 +14044,11 @@ Verify Oracle Linux 10 generates audit records for all events that affect "/etc/
 
 $ sudo auditctl -l | grep /etc/localtime
 
--w /etc/localtime -p wa -k audit_time_rules
+
+
+
+-a always,exit -F arch=b32 -F path=/etc/localtime -F perm=wa -F key=audit_time_rules
+-a always,exit -F arch=b64 -F path=/etc/localtime -F perm=wa -F key=audit_time_rules
       Is it the case that the system is not configured to audit time changes?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -14488,7 +14450,11 @@ Verify Oracle Linux 10 generates audit records for all events that affect "/etc/
 
 $ sudo auditctl -l | grep /etc/group
 
--w /etc/group -p wa -k audit_rules_usergroup_modification
+
+
+
+-a always,exit -F arch=b32 -F path=/etc/group -F perm=wa -F key=audit_rules_usergroup_modification
+-a always,exit -F arch=b64 -F path=/etc/group -F perm=wa -F key=audit_rules_usergroup_modification
       Is it the case that the command does not return a line, or the line is commented out?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -14498,7 +14464,11 @@ Verify Oracle Linux 10 generates audit records for all events that affect "/etc/
 
 $ sudo auditctl -l | grep /etc/gshadow
 
--w /etc/gshadow -p wa -k audit_rules_usergroup_modification
+
+
+
+-a always,exit -F arch=b32 -F path=/etc/gshadow -F perm=wa -F key=audit_rules_usergroup_modification
+-a always,exit -F arch=b64 -F path=/etc/gshadow -F perm=wa -F key=audit_rules_usergroup_modification
       Is it the case that the system is not configured to audit account changes?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -14508,7 +14478,11 @@ Verify Oracle Linux 10 generates audit records for all events that affect "/etc/
 
 $ sudo auditctl -l | grep /etc/security/opasswd
 
--w /etc/security/opasswd -p wa -k audit_rules_usergroup_modification
+
+
+
+-a always,exit -F arch=b32 -F path=/etc/security/opasswd -F perm=wa -F key=audit_rules_usergroup_modification
+-a always,exit -F arch=b64 -F path=/etc/security/opasswd -F perm=wa -F key=audit_rules_usergroup_modification
       Is it the case that the command does not return a line, or the line is commented out?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -14518,7 +14492,11 @@ Verify Oracle Linux 10 generates audit records for all events that affect "/etc/
 
 $ sudo auditctl -l | grep /etc/passwd
 
--w /etc/passwd -p wa -k audit_rules_usergroup_modification
+
+
+
+-a always,exit -F arch=b32 -F path=/etc/passwd -F perm=wa -F key=audit_rules_usergroup_modification
+-a always,exit -F arch=b64 -F path=/etc/passwd -F perm=wa -F key=audit_rules_usergroup_modification
       Is it the case that the command does not return a line, or the line is commented out?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -14528,7 +14506,11 @@ Verify Oracle Linux 10 generates audit records for all events that affect "/etc/
 
 $ sudo auditctl -l | grep /etc/shadow
 
--w /etc/shadow -p wa -k audit_rules_usergroup_modification
+
+
+
+-a always,exit -F arch=b32 -F path=/etc/shadow -F perm=wa -F key=audit_rules_usergroup_modification
+-a always,exit -F arch=b64 -F path=/etc/shadow -F perm=wa -F key=audit_rules_usergroup_modification
       Is it the case that command does not return a line, or the line is commented out?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -14538,32 +14520,12 @@ Verify Oracle Linux 10 generates audit records for all events that affect "/var/
 
 $ sudo auditctl -l | grep /var/log/sudo.log
 
--w /var/log/sudo.log -p wa -k maintenance
+
+
+
+-a always,exit -F arch=b32 -F path=/var/log/sudo.log -F perm=wa -F key=maintenance
+-a always,exit -F arch=b64 -F path=/var/log/sudo.log -F perm=wa -F key=maintenance
       Is it the case that Audit rule is not present?
-      </ocil:question_text>
-    </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-auditd_audispd_configure_sufficiently_large_partition_question:question:1">
-      <ocil:question_text>To verify whether audispd plugin off-loads audit records onto a different
-system or media from the system being audited, run the following command:
-
-$ sudo grep -i remote_server /etc/audit/audisp-remote.conf
-
-The output should return something similar to where REMOTE_SYSTEM
-is an IP address or hostname:
-remote_server = REMOTE_SYSTEM
-
-Determine which partition the audit records are being written to with the
-following command:
-
-$ sudo grep log_file /etc/audit/auditd.conf
-log_file = /var/log/audit/audit.log
-
-Check the size of the partition that audit records are written to with the
-following command and verify whether it is sufficiently large:
-
-$ sudo df -h /var/log/audit/
-/dev/sda2 24G 10.4G 13.6G 43% /var/log/audit
-      Is it the case that audispd is not sending logs to a remote system and the local partition has inadequate space?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-auditd_audispd_syslog_plugin_activated_question:question:1">
@@ -14571,6 +14533,19 @@ $ sudo df -h /var/log/audit/
 $ sudo grep active /etc/audit/plugins.d/syslog.conf
 If the plugin is active, the output will show yes.
       Is it the case that it is not activated?
+      </ocil:question_text>
+    </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-auditd_data_disk_error_action_stig_question:question:1">
+      <ocil:question_text>Verify Oracle Linux 10 takes the appropriate action when an audit processing failure occurs.
+
+Check that Oracle Linux 10 takes the appropriate action when an audit processing failure occurs with the following command:
+
+$ sudo grep disk_error_action /etc/audit/auditd.conf
+
+disk_error_action = HALT
+
+If the value of the "disk_error_action" option is not "SYSLOG", "SINGLE", or "HALT", or the line is commented out, ask the system administrator to indicate how the system takes appropriate action when an audit process failure occurs.
+      Is it the case that there is no evidence of appropriate action?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-auditd_data_retention_action_mail_acct_question:question:1">
@@ -14774,6 +14749,21 @@ server [ntp.server.name] iburst maxpoll .
       Is it the case that "maxpoll" has not been set to the value of "&lt;sub idref="var_time_service_set_maxpoll" /&gt;", is commented out, or is missing?
       </ocil:question_text>
     </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-chronyd_or_ntpd_specify_multiple_servers_question:question:1">
+      <ocil:question_text>Verify that Oracle Linux 10 is configured with more than one remote NTP server.
+
+If the system uses chronyd as the NTP daemon (the default), run the following command:
+$ sudo grep -E "^[[:space:]]*server[[:space:]]+" /etc/chrony.conf
+
+Also check any drop-in configuration files the daemon includes.
+
+If the system uses ntpd as the NTP daemon, run the following command instead:
+$ sudo grep -E "^[[:space:]]*server[[:space:]]+" /etc/ntp.conf
+
+Two or more server lines must be returned for the NTP daemon that is in use.
+      Is it the case that fewer than two remote NTP servers are configured for the NTP daemon in use?
+      </ocil:question_text>
+    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-chronyd_run_as_chrony_user_question:question:1">
       <ocil:question_text>Run the following command and verify that OPTIONS are configured correctly:
 # grep "^OPTIONS" /etc/sysconfig/chronyd
@@ -14890,6 +14880,7 @@ card_drivers = ;
       <ocil:question_text>To verify that OpenSSL uses the system crypto policy, check out that the OpenSSL config file
 /etc/pki/tls/openssl.cnf contains the [ crypto_policy ] section with the
 .include /etc/crypto-policies/back-ends/opensslcnf.config directive:
+
 
 $ sudo grep '\.include\s* /etc/crypto-policies/back-ends/opensslcnf.config$' /etc/pki/tls/openssl.cnf.
       Is it the case that the OpenSSL config file doesn't contain the whole section,
@@ -15168,6 +15159,14 @@ A sticky bit must be set on all Oracle Linux 10 public directories to prevent un
       Is it the case that any world-writable directories are missing the sticky bit?
       </ocil:question_text>
     </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-dir_perms_world_writable_system_owned_question:question:1">
+      <ocil:question_text>The following command will discover and print world-writable directories that are not owned by
+a system account, given the assumption that only system accounts have a uid lower than 500.
+Run it once for each local partition PART:
+$ sudo find PART -xdev -type d -perm -0002 -uid +1000 -print
+      Is it the case that there is output?
+      </ocil:question_text>
+    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-dir_system_commands_group_root_owned_question:question:1">
       <ocil:question_text>System commands are stored in the following directories:
 /bin
@@ -15202,21 +15201,6 @@ $ sudo find -L $DIR ! -user root -type d
 $ sudo grep "dir=/var/log/audit" /etc/audit/audit.rules
 If the system is configured to audit this activity, it will return a line.
       Is it the case that no line is returned?
-      </ocil:question_text>
-    </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-directory_group_ownership_var_log_audit_question:question:1">
-      <ocil:question_text>
-Determine the audit log group by running the following command:
-
-$ sudo grep -P '^[ ]*log_group[ ]+=.*$' /etc/audit/auditd.conf
-
-Then, check that all directories within the /var/log/audit directory are owned by the group specified as log_group or by root if the log_group is not specified.
-Run the following command:
-
-$ sudo find /var/log/audit -type d -printf "%p %g\n"
-
-All listed directories must be owned by the log_group or by root if the log_group is not specified.
-      Is it the case that there is a directory owned by different group?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-directory_groupowner_etc_ipsecd_question:question:1">
@@ -15451,29 +15435,9 @@ If properly configured, the output should indicate the following permissions:
       Is it the case that /etc/ssh/sshd_config.d directory does not have unix mode ?
       </ocil:question_text>
     </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-directory_permissions_var_log_audit_question:question:1">
-      <ocil:question_text>Verify the audit log directories have a correct mode or less permissive mode.
-
-Find the location of the audit logs:
-
-$ sudo grep "^log_file" /etc/audit/auditd.conf
-
-Find the group that owns audit logs:
-
-$ sudo grep "^log_group" /etc/audit/auditd.conf
-
-Run the following command to check the mode of the system audit logs:
-
-$ sudo stat -c "%a %n" [audit_log_directory]
-
-Replace "[audit_log_directory]" to the correct audit log directory path, by default this location is "/var/log/audit".
-
-If the log_group is "root" or is not set, the correct permissions are 0700, otherwise they are 0750.
-      Is it the case that audit logs have a more permissive mode?
-      </ocil:question_text>
-    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-disable_ctrlaltdel_burstaction_question:question:1">
-      <ocil:question_text>To ensure the system is configured to ignore the Ctrl-Alt-Del setting,
+      <ocil:question_text>
+To ensure the system is configured to ignore the Ctrl-Alt-Del setting,
 enter the following command:
 $ sudo grep -i ctrlaltdelburstaction /etc/systemd/system.conf
 The output should return:
@@ -15500,7 +15464,8 @@ Active: inactive (dead)
 
 To determine how the SSH daemon's HostbasedAuthentication option is set, run the following command:
 
-$ sudo grep -i HostbasedAuthentication /etc/ssh/sshd_config
+$ sudo grep -i HostbasedAuthentication /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
+$ sudo grep -i HostbasedAuthentication /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
 
 If a line indicating no is returned, then the required value is set.
 
@@ -15710,6 +15675,7 @@ stat: cannot stat `/etc/at.deny': No such file or directory
 Check the group-owner of each audit tool by running the following command:
 
 
+
 $ sudo stat -c "%G %n" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/auditd /sbin/rsyslogd /sbin/augenrules
 
 
@@ -15729,6 +15695,7 @@ root /sbin/augenrules
 Check the owner of each audit tool by running the following command:
 
 
+
 $ sudo stat -c "%U %n" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/auditd /sbin/rsyslogd /sbin/augenrules
 
 
@@ -15746,6 +15713,7 @@ root /sbin/augenrules
       <ocil:question_text>Verify the audit tools are protected from unauthorized access, deletion, or modification by checking the permissive mode.
 
 Check the octal permission of each audit tool by running the following command:
+
 
 
 $ sudo stat -c "%U %n" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/auditd /sbin/rsyslogd /sbin/augenrules
@@ -16203,19 +16171,6 @@ root
 ?
       </ocil:question_text>
     </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-file_groupownership_audit_configuration_question:question:1">
-      <ocil:question_text>To properly set the group owner of /etc/audit/, run the command:
-
-  $ sudo chgrp root /etc/audit/
-  
-
-To properly set the group owner of /etc/audit/rules.d/, run the command:
-
-  $ sudo chgrp root /etc/audit/rules.d/
-  
-      Is it the case that ?
-      </ocil:question_text>
-    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-file_groupownership_home_directories_question:question:1">
       <ocil:question_text>To verify the assigned home directory of all interactive users is group-
 owned by that user's primary GID, run the following command:
@@ -16547,19 +16502,6 @@ root
       Is it the case that /var/log/messages does not have an owner of root?
       </ocil:question_text>
     </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-file_ownership_audit_configuration_question:question:1">
-      <ocil:question_text>To properly set the owner of /etc/audit/, run the command:
-
-  $ sudo chown root /etc/audit/ 
-  
-
-To properly set the owner of /etc/audit/rules.d/, run the command:
-
-  $ sudo chown root /etc/audit/rules.d/ 
-  
-      Is it the case that ?
-      </ocil:question_text>
-    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-file_ownership_binary_dirs_question:question:1">
       <ocil:question_text>Verify the system commands contained in the following directories are owned by "root" with the following command:
 
@@ -16605,17 +16547,6 @@ To properly set the owner of /var/log/audit/*, run the command:
       Is it the case that ?
       </ocil:question_text>
     </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-file_ownership_var_log_audit_stig_question:question:1">
-      <ocil:question_text>Verify the audit logs are owned by "root". First, determine where the audit logs are stored with the following command:
-$ sudo grep -iw log_file /etc/audit/auditd.conf
-log_file = /var/log/audit/audit.log
-Using the location of the audit log file, determine if the audit log is owned by "root" using the following command:
-$ sudo stat -c "%n %U" /var/log/audit/audit.log
-Audit logs must be owned by user root.
-If the log_file isn't defined in /etc/audit/auditd.conf, check all files in /var/log/audit/ directory instead.
-      Is it the case that the audit log is not owned by root?
-      </ocil:question_text>
-    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-file_permission_user_init_files_question:question:1">
       <ocil:question_text>To verify that all user initialization files have a mode of 0740 or
 less permissive, run the following command:
@@ -16639,14 +16570,6 @@ $ ls -l /etc/at.allow
 If properly configured, the output should indicate the following permissions:
 -rw-r-----
       Is it the case that /etc/at.allow does not have unix mode -rw-r-----?
-      </ocil:question_text>
-    </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-file_permissions_audit_configuration_question:question:1">
-      <ocil:question_text>To properly set the permissions of /etc/audit/, run the command:
-$ sudo chmod 0640 /etc/audit/
-To properly set the permissions of /etc/audit/rules.d/, run the command:
-$ sudo chmod 0640 /etc/audit/rules.d/
-      Is it the case that ?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-file_permissions_backup_etc_group_question:question:1">
@@ -16735,19 +16658,6 @@ $ ls -l /etc/cron.monthly
 If properly configured, the output should indicate the following permissions:
 -rwx------
       Is it the case that /etc/cron.monthly does not have unix mode -rwx------?
-      </ocil:question_text>
-    </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-file_permissions_cron_not_modified_question:question:1">
-      <ocil:question_text>Verify Oracle Linux 10 is configured so that the permissions
-of cron configuration files and directories are not modified.
-
-Check the permissions of the cron configuration files and directories
-with the following command:
-
-$ rpm --verify cronie crontabs | awk '! ($2 == "c" &amp;&amp; $1 ~ /^.\..\.\.\.\..\./) {print $0}'
-
-If the command returns any output, this is a finding.
-      Is it the case that the command returns any output?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-file_permissions_cron_weekly_question:question:1">
@@ -16926,19 +16836,6 @@ If properly configured, the output should indicate the following permissions:
       Is it the case that /etc/ssh/sshd_config does not have unix mode -rw-------?
       </ocil:question_text>
     </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-file_permissions_sshd_config_not_modified_question:question:1">
-      <ocil:question_text>Verify Oracle Linux 10 is configured so that SSH server configuration
-files' permissions are not modified.
-
-Check the permissions of the SSH server configuration files with the
-following command:
-
-$ sudo rpm --verify openssh-server | awk '! ($2 == "c" &amp;&amp; $1 ~ /^.\..\.\.\.\..\./) {print $0}'
-
-If the command returns any output, this is a finding.
-      Is it the case that the command returns any output?
-      </ocil:question_text>
-    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-file_permissions_sshd_drop_in_config_question:question:1">
       <ocil:question_text>To check the permissions of files in the /etc/ssh/sshd_config.d directory,
 run the command:
@@ -17041,14 +16938,6 @@ $ ls -l /var/log/messages
 If properly configured, the output should indicate the following permissions:
 -rw-------
       Is it the case that /var/log/messages does not have unix mode -rw-------?
-      </ocil:question_text>
-    </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-fips_crypto_subpolicy_question:question:1">
-      <ocil:question_text>Show the configured systemwide cryptographic policy by running the following command:
-
-$ sudo update-crypto-policies --show
-FIPS
-      Is it the case that using an insecure sub-policy?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-firewalld-backend_question:question:1">
@@ -17303,7 +17192,8 @@ Fill in GRUBENV_FILE_LOCATION based on information above.
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-grub2_password_question:question:1">
-      <ocil:question_text>First, check whether the password is defined in either /boot/grub2/user.cfg or
+      <ocil:question_text>
+First, check whether the password is defined in either /boot/grub2/user.cfg or
 /boot/grub2/grub.cfg.
 Run the following commands:
 $ sudo grep '^[\s]*GRUB2_PASSWORD=grub\.pbkdf2\.sha512.*$' /boot/grub2/user.cfg
@@ -17440,6 +17330,15 @@ $ grep -i "oracle" /etc/oracle-release
 
 Oracle Linux 10
       Is it the case that the installed operating system is not supported?
+      </ocil:question_text>
+    </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-kerberos_disable_no_keytab_question:question:1">
+      <ocil:question_text>Run the following command to see if there are some keytabs
+that would potentially allow the use of Kerberos by system daemons.
+$ ls -la /etc/*.keytab
+The expected result is
+ls: cannot access '/etc/*.keytab': No such file or directory
+      Is it the case that a keytab file is present on the system?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-kernel_config_acpi_custom_method_question:question:1">
@@ -17988,6 +17887,19 @@ If the system architecture is aarch64, the value should be 32768.
       Is it the case that the kernel was not built with the required value?
       </ocil:question_text>
     </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-kernel_module_atm_disabled_question:question:1">
+      <ocil:question_text>
+If the system is configured to prevent the loading of the atm kernel module,
+it will contain lines inside any file in /etc/modprobe.d or the deprecated /etc/modprobe.conf.
+These lines instruct the module loading system to run another program (such as /bin/false) upon a module install event.
+
+These lines can also instruct the module loading system to ignore the atm kernel module via blacklist keyword.
+
+Run the following command to search for such lines in all files in /etc/modprobe.d and the deprecated /etc/modprobe.conf:
+$ grep -r atm /etc/modprobe.conf /etc/modprobe.d
+      Is it the case that no line is returned?
+      </ocil:question_text>
+    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-kernel_module_bluetooth_disabled_question:question:1">
       <ocil:question_text>
 If the system is configured to prevent the loading of the bluetooth kernel module,
@@ -18011,6 +17923,19 @@ These lines can also instruct the module loading system to ignore the can kernel
 
 Run the following command to search for such lines in all files in /etc/modprobe.d and the deprecated /etc/modprobe.conf:
 $ grep -r can /etc/modprobe.conf /etc/modprobe.d
+      Is it the case that no line is returned?
+      </ocil:question_text>
+    </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-kernel_module_cramfs_disabled_question:question:1">
+      <ocil:question_text>
+If the system is configured to prevent the loading of the cramfs kernel module,
+it will contain lines inside any file in /etc/modprobe.d or the deprecated /etc/modprobe.conf.
+These lines instruct the module loading system to run another program (such as /bin/false) upon a module install event.
+
+These lines can also instruct the module loading system to ignore the cramfs kernel module via blacklist keyword.
+
+Run the following command to search for such lines in all files in /etc/modprobe.d and the deprecated /etc/modprobe.conf:
+$ grep -r cramfs /etc/modprobe.conf /etc/modprobe.d
       Is it the case that no line is returned?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -18573,14 +18498,6 @@ $ sudo find / -name '.shosts'
       Is it the case that ?
       </ocil:question_text>
     </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-package_gdm_removed_question:question:1">
-      <ocil:question_text>To ensure the gdm package group is removed, run the following command:
-$ rpm -qi gdm
-The output should be:
-package gdm is not installed
-      Is it the case that gdm has not been removed?
-      </ocil:question_text>
-    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-package_gnutls-utils_installed_question:question:1">
       <ocil:question_text>Run the following command to determine if the gnutls-utils package is installed: $ rpm -q gnutls-utils
       Is it the case that the gnutls-utils package is not installed?
@@ -18676,6 +18593,11 @@ package gdm is not installed
       Is it the case that the postfix package is not installed?
       </ocil:question_text>
     </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-package_rng-tools_installed_question:question:1">
+      <ocil:question_text>Run the following command to determine if the rng-tools package is installed: $ rpm -q rng-tools
+      Is it the case that the rng-tools package is not installed?
+      </ocil:question_text>
+    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-package_rsyslog-gnutls_installed_question:question:1">
       <ocil:question_text>Run the following command to determine if the rsyslog-gnutls package is installed: $ rpm -q rsyslog-gnutls
       Is it the case that the rsyslog-gnutls package is not installed?
@@ -18689,6 +18611,16 @@ package gdm is not installed
     <ocil:boolean_question id="ocil:ssg-package_s-nail_installed_question:question:1">
       <ocil:question_text>Run the following command to determine if the s-nail package is installed: $ rpm -q s-nail
       Is it the case that the s-nail package is not installed?
+      </ocil:question_text>
+    </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-package_sendmail_removed_question:question:1">
+      <ocil:question_text>Run the following command to determine if the sendmail package is installed: $ rpm -q sendmail
+      Is it the case that the sendmail package is installed?
+      </ocil:question_text>
+    </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-package_sequoia-sq_installed_question:question:1">
+      <ocil:question_text>Run the following command to determine if the sequoia-sq package is installed: $ rpm -q sequoia-sq
+      Is it the case that the sequoia-sq package is not installed?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-package_setroubleshoot-plugins_removed_question:question:1">
@@ -18867,8 +18799,8 @@ $ sudo postconf -n smtpd_client_restrictions
       <ocil:question_text>To check if authentication is required for emergency mode, run the following command:
 $ grep sulogin /usr/lib/systemd/system/emergency.service
 The output should be similar to the following, and the line must begin with
-ExecStart and /sbin/sulogin.
-    ExecStart=-/bin/sh -c "/sbin/sulogin; /usr/bin/systemctl --fail --no-block default"
+ExecStart and /usr/lib/systemd/systemd-sulogin-shell.
+    ExecStart=-/usr/lib/systemd/systemd-sulogin-shell emergency
 
 Then, check if the emergency target requires the emergency service:
 Run the following command:
@@ -18947,6 +18879,13 @@ $ sudo find -L /lib /lib64 /usr/lib /usr/lib64 ! -group root -exec ls -l {} \;
     C /root/.tcshrc        600 root root - /usr/share/rootfiles/.tcshrc
 
       Is it the case that that rootfiles are not configured correctly?
+      </ocil:question_text>
+    </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-rpm_verify_crypto_policies_question:question:1">
+      <ocil:question_text>Verify that Oracle Linux 10 crypto-policies package has not been modified with the following command:
+$ rpm -V crypto-policies
+If the command has any output, this is a finding.
+      Is it the case that there is output?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-rpm_verify_hashes_question:question:1">
@@ -19080,57 +19019,6 @@ input(type="imtcp" port="514")
 input(type="imudp" port="514")
 
       Is it the case that rsyslog accepts remote messages and is not documented as a log aggregation system?
-      </ocil:question_text>
-    </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-rsyslog_omfwd_authmode_question:question:1">
-      <ocil:question_text>Verify Oracle Linux 10 authenticates the remote logging server for
-off-loading audit records via rsyslog using the modern "omfwd" action.
-
-Search for active authmode and permittedpeer configurations within
-"omfwd" action blocks with the following command:
-
-$ sudo grep -rE 'streamdriver.authmode|streamdriver.permittedpeer|tls.authmode|tls.permittedpeer' /etc/rsyslog.conf /etc/rsyslog.d/
-
-If an active TCP-based "omfwd" forwarding rule exists on the system
-but the command above returns no active configuration lines with
-a value of "x509/name" for authmode, or if all results are commented
-out, this is a finding.
-
-Additionally, if the permittedpeer is not specified in either of the
-following formats, this is a finding:
-streamdriver.permittedpeer=""
-tls.permittedpeer=""
-      Is it the case that authentication mode is not set to x509/name or permittedpeer is not configured within omfwd action blocks?
-      </ocil:question_text>
-    </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-rsyslog_omfwd_streamdriver_question:question:1">
-      <ocil:question_text>Verify Oracle Linux 10 explicitly defines a TLS driver (gtls or ossl)
-for encrypted rsyslog off-loading.
-
-Search for an explicitly defined stream driver within "omfwd" action
-blocks with the following command:
-
-$ sudo grep -rE 'StreamDriver\s*=\s*"(gtls|ossl)"' /etc/rsyslog.conf /etc/rsyslog.d/
-
-If TLS-based "omfwd" forwarding is configured, but the command above
-returns no active configuration lines specifying either "gtls" or "ossl"
-within the action block, this is a finding.
-      Is it the case that no StreamDriver is explicitly defined within omfwd action blocks?
-      </ocil:question_text>
-    </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-rsyslog_omfwd_tls_question:question:1">
-      <ocil:question_text>Verify Oracle Linux 10 encrypts audit records offloaded onto a
-different system via rsyslog using the modern "omfwd" action.
-
-Search for active TLS-enabling configurations within "omfwd" action
-blocks with the following command:
-
-$ sudo grep -rE 'tls="on"|StreamDriverMode\s*=\s*"1"' /etc/rsyslog.conf /etc/rsyslog.d/
-
-If an active TCP-based "omfwd" forwarding rule exists on the system
-but the command above returns no active configuration lines, or if
-all results are commented out, this is a finding.
-      Is it the case that TLS encryption is not enabled within omfwd action blocks?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-rsyslog_remote_access_monitoring_question:question:1">
@@ -19307,6 +19195,16 @@ If any output is returned, then root logins over virtual console devices is perm
       Is it the case that root login over virtual console devices is permitted?
       </ocil:question_text>
     </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-security_patches_up_to_date_question:question:1">
+      <ocil:question_text>Verify Oracle Linux 10 security patches and updates are installed and up to date.
+Updates are required to be applied with a frequency determined by organizational policy.
+
+
+
+Typical update frequency may be overridden by Information Assurance Vulnerability Alert (IAVA) notifications from CYBERCOM.
+      Is it the case that Oracle Linux 10 is in non-compliance with the organizational patching policy?
+      </ocil:question_text>
+    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-selinux_all_devicefiles_labeled_question:question:1">
       <ocil:question_text>To check for incorrectly labeled device files, run following commands:
 $ sudo find /dev -context *:device_t:* \( -type c -o -type b \) -printf "%p %Z\n"
@@ -19320,17 +19218,6 @@ It should produce no output in a well-configured system.
 the following command should produce no output:
 $ sudo ps -eZ | grep "unconfined_service_t"
       Is it the case that There are unconfined daemons running on the system?
-      </ocil:question_text>
-    </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-selinux_context_elevation_for_sudo_question:question:1">
-      <ocil:question_text>Verify the operating system elevates the SELinux context when an administrator calls the
-sudo command with the following command:
-
-This command must be ran as root:
-grep sysadm_r /etc/sudoers.d/*
-%wheel ALL=(ALL) TYPE=sysadm_t ROLE=sysadm_r ALL
-
-      Is it the case that selinux context does not elevate when running sudo command?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-selinux_policytype_question:question:1">
@@ -19545,6 +19432,16 @@ pcscd service:
 $ sudo systemctl is-active pcscd
 If the service is running, it should return the following: active
       Is it the case that the pcscd service is not enabled?
+      </ocil:question_text>
+    </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-service_rngd_enabled_question:question:1">
+      <ocil:question_text>
+
+Run the following command to determine the current status of the
+rngd service:
+$ sudo systemctl is-active rngd
+If the service is running, it should return the following: active
+      Is it the case that the "rngd" service is disabled, masked, or not started.?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-service_rsyncd_disabled_question:question:1">
@@ -19771,8 +19668,8 @@ crypt_style =
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-set_password_hashing_algorithm_logindefs_question:question:1">
-      <ocil:question_text>
-Verify that the shadow password suite configuration is set to encrypt password with a FIPS 140-2 approved cryptographic hashing algorithm.
+      <ocil:question_text>Verify that the shadow password suite configuration is set to encrypt password with a FIPS 140-3 approved cryptographic hashing algorithm.
+
 
 Check the hashing algorithm that is being used to hash passwords with the following command:
 
@@ -19816,14 +19713,6 @@ There should be no output.
       Is it the case that there is output?
       </ocil:question_text>
     </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-socket_pcscd_enabled_question:question:1">
-      <ocil:question_text>Verify Oracle Linux 10 has the "pcscd" socket set to active with the following command:
-$ systemctl is-active pcscd.socket
-active
-If the "pcscd" socket is not active, this is a finding.
-      Is it the case that the pcscd socket is not enabled or active?
-      </ocil:question_text>
-    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-ssh_client_rekey_limit_question:question:1">
       <ocil:question_text>To check if RekeyLimit is set correctly, run the following command:
 $ sudo grep RekeyLimit /etc/ssh/ssh_config.d/*.conf
@@ -19857,7 +19746,8 @@ If configured properly, output should be no or delayed.
 
 To determine how the SSH daemon's PermitEmptyPasswords option is set, run the following command:
 
-$ sudo grep -i PermitEmptyPasswords /etc/ssh/sshd_config
+$ sudo grep -i PermitEmptyPasswords /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
+$ sudo grep -i PermitEmptyPasswords /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
 
 If a line indicating no is returned, then the required value is set.
 
@@ -19870,7 +19760,8 @@ If a line indicating no is returned, then the required value is set.
 
 To determine how the SSH daemon's GSSAPIAuthentication option is set, run the following command:
 
-$ sudo grep -i GSSAPIAuthentication /etc/ssh/sshd_config
+$ sudo grep -i GSSAPIAuthentication /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
+$ sudo grep -i GSSAPIAuthentication /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
 
 If a line indicating no is returned, then the required value is set.
 
@@ -19883,7 +19774,8 @@ If a line indicating no is returned, then the required value is set.
 
 To determine how the SSH daemon's KerberosAuthentication option is set, run the following command:
 
-$ sudo grep -i KerberosAuthentication /etc/ssh/sshd_config
+$ sudo grep -i KerberosAuthentication /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
+$ sudo grep -i KerberosAuthentication /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
 
 If a line indicating no is returned, then the required value is set.
 
@@ -19896,7 +19788,8 @@ If a line indicating no is returned, then the required value is set.
 
 To determine how the SSH daemon's IgnoreRhosts option is set, run the following command:
 
-$ sudo grep -i IgnoreRhosts /etc/ssh/sshd_config
+$ sudo grep -i IgnoreRhosts /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
+$ sudo grep -i IgnoreRhosts /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
 
 If a line indicating yes is returned, then the required value is set.
 
@@ -19914,7 +19807,8 @@ If version is lower than 7.4, run the following command to check configuration:
 
 To determine how the SSH daemon's RhostsRSAAuthentication option is set, run the following command:
 
-$ sudo grep -i RhostsRSAAuthentication /etc/ssh/sshd_config
+$ sudo grep -i RhostsRSAAuthentication /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
+
 
 If a line indicating no is returned, then the required value is set.
 
@@ -19927,7 +19821,8 @@ If a line indicating no is returned, then the required value is set.
 
 To determine how the SSH daemon's PermitRootLogin option is set, run the following command:
 
-$ sudo grep -i PermitRootLogin /etc/ssh/sshd_config
+$ sudo grep -i PermitRootLogin /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
+
 
 If a line indicating no is returned, then the required value is set.
 
@@ -19940,7 +19835,8 @@ If a line indicating no is returned, then the required value is set.
 
 To determine how the SSH daemon's AllowTcpForwarding option is set, run the following command:
 
-$ sudo grep -i AllowTcpForwarding /etc/ssh/sshd_config
+$ sudo grep -i AllowTcpForwarding /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
+
 
 If a line indicating no is returned, then the required value is set.
       Is it the case that The AllowTcpForwarding option exists and is disabled?
@@ -19952,7 +19848,8 @@ If a line indicating no is returned, then the required value is set.
 
 To determine how the SSH daemon's IgnoreUserKnownHosts option is set, run the following command:
 
-$ sudo grep -i IgnoreUserKnownHosts /etc/ssh/sshd_config
+$ sudo grep -i IgnoreUserKnownHosts /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
+
 
 If a line indicating yes is returned, then the required value is set.
 
@@ -19965,7 +19862,8 @@ If a line indicating yes is returned, then the required value is set.
 
 To determine how the SSH daemon's X11Forwarding option is set, run the following command:
 
-$ sudo grep -i X11Forwarding /etc/ssh/sshd_config
+$ sudo grep -i X11Forwarding /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
+$ sudo grep -i X11Forwarding /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
 
 If a line indicating no is returned, then the required value is set.
 
@@ -19978,7 +19876,8 @@ If a line indicating no is returned, then the required value is set.
 
 To determine how the SSH daemon's PermitUserEnvironment option is set, run the following command:
 
-$ sudo grep -i PermitUserEnvironment /etc/ssh/sshd_config
+$ sudo grep -i PermitUserEnvironment /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
+$ sudo grep -i PermitUserEnvironment /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
 
 If a line indicating no is returned, then the required value is set.
 
@@ -19991,7 +19890,8 @@ If a line indicating no is returned, then the required value is set.
 
 To determine how the SSH daemon's UsePAM option is set, run the following command:
 
-$ sudo grep -i UsePAM /etc/ssh/sshd_config
+$ sudo grep -i UsePAM /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
+
 
 If a line indicating yes is returned, then the required value is set.
 
@@ -20004,7 +19904,8 @@ If a line indicating yes is returned, then the required value is set.
 
 To determine how the SSH daemon's PubkeyAuthentication option is set, run the following command:
 
-$ sudo grep -i PubkeyAuthentication /etc/ssh/sshd_config
+$ sudo grep -i PubkeyAuthentication /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
+
 
 If a line indicating yes is returned, then the required value is set.
 
@@ -20017,7 +19918,8 @@ If a line indicating yes is returned, then the required value is set.
 
 To determine how the SSH daemon's StrictModes option is set, run the following command:
 
-$ sudo grep -i StrictModes /etc/ssh/sshd_config
+$ sudo grep -i StrictModes /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
+$ sudo grep -i StrictModes /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
 
 If a line indicating yes is returned, then the required value is set.
 
@@ -20030,7 +19932,8 @@ If a line indicating yes is returned, then the required value is set.
 
 To determine how the SSH daemon's Banner option is set, run the following command:
 
-$ sudo grep -i Banner /etc/ssh/sshd_config
+$ sudo grep -i Banner /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
+
 
 If a line indicating /etc/issue is returned, then the required value is set.
 
@@ -20051,7 +19954,8 @@ groups allowed to log in to this system.
 
 To determine how the SSH daemon's PrintLastLog option is set, run the following command:
 
-$ sudo grep -i PrintLastLog /etc/ssh/sshd_config
+$ sudo grep -i PrintLastLog /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
+$ sudo grep -i PrintLastLog /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
 
 If a line indicating yes is returned, then the required value is set.
 
@@ -20062,7 +19966,7 @@ If a line indicating yes is returned, then the required value is set.
       <ocil:question_text>To check if RekeyLimit is set correctly, run the
 following command:
 
-$ sudo grep RekeyLimit /etc/ssh/sshd_config
+$ sudo grep RekeyLimit /etc/ssh/sshd_config /etc/ssh/sshd_config.d/*
 
 If configured properly, output should be
 RekeyLimit  
@@ -20106,7 +20010,8 @@ after the configured number seconds.
 
 To determine how the SSH daemon's LogLevel option is set, run the following command:
 
-$ sudo grep -i LogLevel /etc/ssh/sshd_config
+$ sudo grep -i LogLevel /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
+$ sudo grep -i LogLevel /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
 
 If a line indicating INFO is returned, then the required value is set.
 
@@ -20119,7 +20024,8 @@ If a line indicating INFO is returned, then the required value is set.
 
 To determine how the SSH daemon's LogLevel option is set, run the following command:
 
-$ sudo grep -i LogLevel /etc/ssh/sshd_config
+$ sudo grep -i LogLevel /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
+
 
 If a line indicating VERBOSE is returned, then the required value is set.
 
@@ -20153,6 +20059,10 @@ If configured, this command should output the configuration.
       <ocil:question_text>To determine whether the SSH server includes configuration files from the right directory, run the following command:
 $ sudo grep -i '^Include' /etc/ssh/sshd_config
 If a line Include /etc/ssh/sshd_config.d/*.conf is returned, then the configuration file inclusion is set correctly.
+If the /etc/ssh/sshd_config.d/sshd_config_original.conf file exists, run the following command:
+$ sudo grep -i '^\s*Include' /etc/ssh/sshd_config.d/sshd_config_original.conf
+The command must not return a line that includes files from the /etc/ssh/sshd_config.d directory,
+such as Include /etc/ssh/sshd_config.d/*.conf.
       Is it the case that you don't include other configuration files from the main configuration file?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -20170,7 +20080,8 @@ If configured properly, output should be .
 
 To determine how the SSH daemon's X11UseLocalhost option is set, run the following command:
 
-$ sudo grep -i X11UseLocalhost /etc/ssh/sshd_config
+$ sudo grep -i X11UseLocalhost /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
+$ sudo grep -i X11UseLocalhost /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
 
 If a line indicating yes is returned, then the required value is set.
       Is it the case that the display proxy is listening on wildcard address?
@@ -20213,6 +20124,15 @@ services = pam
 $ sudo grep pam_cert_auth /etc/sssd/sssd.conf
 If configured properly, output should be
 pam_cert_auth = True
+
+
+To verify that smart cards are enabled in PAM files, run the following command:
+$ sudo grep -e "auth.*pam_sss\.so.*\(allow_missing_name\|try_cert_auth\)" /etc/pam.d/smartcard-auth /etc/pam.d/system-auth
+If configured properly, output should be
+
+/etc/pam.d/smartcard-auth:auth        sufficient                                   pam_sss.so allow_missing_name
+/etc/pam.d/system-auth:auth        [success=done authinfo_unavail=ignore ignore=ignore default=die] pam_sss.so try_cert_auth
+
       Is it the case that smart cards are not enabled in SSSD?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -20899,18 +20819,6 @@ $ sysctl net.ipv4.ip_local_port_range
       Is it the case that the correct value is not returned?
       </ocil:question_text>
     </ocil:boolean_question>
-    <ocil:boolean_question id="ocil:ssg-sysctl_net_ipv4_tcp_invalid_ratelimit_question:question:1">
-      <ocil:question_text>To verify that the operating system protects against or limits the effects of DoS
-attacks by ensuring implementation of rate-limiting measures
-on impacted network interfaces, run the following command:
-# grep 'net.ipv4.tcp_invalid_ratelimit' /etc/sysctl.conf /etc/sysctl.d/*
-The command should output the following line:
-/etc/sysctl.conf:net.ipv4.tcp_invalid_ratelimit = 
-The file where the line has been found can differ, but it must be either /etc/sysctl.conf
-or a file located under the /etc/sysctl.d/ directory.
-      Is it the case that rate limiting of duplicate TCP acknowledgments is not configured?
-      </ocil:question_text>
-    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-sysctl_net_ipv4_tcp_rfc1337_question:question:1">
       <ocil:question_text>The runtime status of the net.ipv4.tcp_rfc1337 kernel parameter can be queried
 by running the following command:
@@ -21113,6 +21021,19 @@ $ sysctl user.max_user_namespaces
       Is it the case that the correct value is not returned?
       </ocil:question_text>
     </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-sysctl_user_max_user_namespaces_no_remediation_question:question:1">
+      <ocil:question_text>Verify that Oracle Linux 10 disables the use of user namespaces with the following commands:
+
+Note: User namespaces are used primarily for Linux containers. If containers are in use, this requirement is not applicable.
+
+The runtime status of the user.max_user_namespaces kernel parameter can be queried
+by running the following command:
+$ sysctl user.max_user_namespaces
+0.
+
+      Is it the case that the correct value is not returned?
+      </ocil:question_text>
+    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-sysctl_vm_mmap_min_addr_question:question:1">
       <ocil:question_text>The runtime status of the vm.mmap_min_addr kernel parameter can be queried
 by running the following command:
@@ -21218,7 +21139,18 @@ enp6s0          ethernet  disconnected  --
 p2p-dev-wlp7s0  wifi-p2p  disconnected  --
 lo              loopback  unmanaged     --
 virbr0-nic      tun       unmanaged     --
-      Is it the case that a wireless interface is configured and has not been documented and approved by the Information System Security Officer (ISSO)?
+      Is it the case that a wireless interface is configured and has not been documented and approved by the information system security officer (ISSO)?
+      </ocil:question_text>
+    </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-xwindows_remove_packages_question:question:1">
+      <ocil:question_text>To ensure the X Windows package group is removed, run the following command:
+$ rpm -qi xorg-x11-server-Xorg
+$ rpm -qi xorg-x11-server-common
+$ rpm -qi xorg-x11-server-utils
+$ rpm -qi xorg-x11-server-Xwayland
+For each package mentioned above you should receive following line:
+package &lt;package&gt; is not installed
+      Is it the case that xorg related packages are not removed and run level is not correctly configured?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-xwindows_runlevel_target_question:question:1">
