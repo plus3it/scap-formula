@@ -17,7 +17,7 @@ These rules always apply, even without the shared instructions:
 
 ### Purpose
 
-This formula runs SCAP compliance scans with one of two drivers, `oscap` (OpenSCAP) or `scc` (SCAP Compliance Checker). The `scap:driver` grain or the `scap:lookup:driver` pillar selects the driver, and the grain wins. `scap` installs the driver, `scap.content` syncs the bundled guides to the minion, and `scap.scan` installs the driver, syncs the content, and runs the scan. The driver states are `scap.oscap`, `scap.oscap.scan`, `scap.scc`, and `scap.scc.scan`. `oscap` runs on Linux only and picks a datastream for RHEL, CentOS (Stream), AlmaLinux, Oracle Linux, Rocky Linux, and Amazon Linux 2023. `scc` runs on Windows and Red Hat family systems.
+This formula runs SCAP compliance scans with one of two drivers, `oscap` (OpenSCAP) or `scc` (SCAP Compliance Checker). The `scap:driver` grain or the `scap:lookup:driver` pillar selects the driver, and the grain wins. `scap` installs the driver, `scap.content` syncs the bundled guides to the minion (on Red Hat family systems, only that OS's `openscap/ssg-<product>-*` files unless the `scap:lookup:content:include_pat` pillar says otherwise), and `scap.scan` installs the driver, syncs the content, and runs the scan. The driver states are `scap.oscap`, `scap.oscap.scan`, `scap.scc`, and `scap.scc.scan`. `oscap` runs on Linux only and picks a datastream for RHEL, CentOS (Stream), AlmaLinux, Oracle Linux, Rocky Linux, and Amazon Linux 2023. `scc` runs on Windows and Red Hat family systems.
 
 ### Formula-specific files
 

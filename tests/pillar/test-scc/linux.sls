@@ -10,6 +10,11 @@ scap:
     content:
       local_dir:  # Local directory to sync scap guides
       source: salt://scap/content/guides
+      # Path-pattern (or list of patterns), relative to content.source, that
+      # selects the guides to sync. Defaults to this system's SCAP Security
+      # Guide files ('openscap/ssg-<product>-*') on Red Hat family systems,
+      # and to all guides on Windows. Set to '*' to sync all guides.
+      include_pat:
 
     # Configuration dictionary used by the `oscap` driver.
     oscap:
