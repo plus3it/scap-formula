@@ -1,11 +1,46 @@
 {# Set the scap dictionary #}
 
+{#- Name of the SCAP Security Guide product that matches this system #}
+{%- set ds_matcher = salt.grains.filter_by({
+    8: salt.grains.filter_by({
+        'AlmaLinux': 'centos8',
+        'CentOS': 'centos8',
+        'CentOS Stream': 'centos8',
+        'OEL': 'ol8',
+        'RedHat': 'rhel8',
+        'Rocky': 'rl8',
+    }, grain='os'),
+    9: salt.grains.filter_by({
+        'AlmaLinux': 'almalinux9',
+        'CentOS Stream': 'cs9',
+        'OEL': 'ol9',
+        'RedHat': 'rhel9',
+        'Rocky': 'rl9',
+    }, grain='os'),
+    10: salt.grains.filter_by({
+        'AlmaLinux': 'almalinux10',
+        'CentOS Stream': 'cs10',
+        'OEL': 'ol10',
+        'RedHat': 'rhel10',
+        'Rocky': 'rl10',
+    }, grain='os'),
+    2023: salt.grains.filter_by({
+        'Amazon': 'al2023',
+    }, grain='os'),
+}, grain='osmajorrelease')%}
+
 {%- set content = {
     'source': salt.pillar.get('scap:lookup:content:source') | default('salt://scap/content/guides', true),
     'local_dir': salt.pillar.get('scap:lookup:content:local_dir') | default(
         salt.grains.filter_by({
             'Windows': 'C:\\SCAP\\Content',
             'RedHat': '/root/scap/content',
+        }, grain='os_family'),
+        true),
+    'include_pat': salt.pillar.get('scap:lookup:content:include_pat') | default(
+        salt.grains.filter_by({
+            'Windows': None,
+            'RedHat': 'openscap/ssg-' ~ ds_matcher ~ '-*',
         }, grain='os_family'),
         true)
 } %}

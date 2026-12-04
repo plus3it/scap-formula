@@ -2,7 +2,7 @@
 <oval-def:oval_definitions xmlns:ind="http://oval.mitre.org/XMLSchema/oval-definitions-5#independent" xmlns:linux="http://oval.mitre.org/XMLSchema/oval-definitions-5#linux" xmlns:oval="http://oval.mitre.org/XMLSchema/oval-common-5" xmlns:oval-def="http://oval.mitre.org/XMLSchema/oval-definitions-5" xmlns:unix="http://oval.mitre.org/XMLSchema/oval-definitions-5#unix" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://oval.mitre.org/XMLSchema/oval-common-5 oval-common-schema.xsd  http://oval.mitre.org/XMLSchema/oval-definitions-5 oval-definitions-schema.xsd  http://oval.mitre.org/XMLSchema/oval-definitions-5#independent independent-definitions-schema.xsd  http://oval.mitre.org/XMLSchema/oval-definitions-5#unix unix-definitions-schema.xsd  http://oval.mitre.org/XMLSchema/oval-definitions-5#linux linux-definitions-schema.xsd">
   <oval-def:generator>
     <oval:product_name>build_cpe.py from SCAP Security Guide</oval:product_name>
-    <oval:product_version>ssg: [0, 1, 82], python: 3.12.3</oval:product_version>
+    <oval:product_version>ssg: [0, 1, 83], python: 3.12.3</oval:product_version>
     <oval:schema_version>5.11</oval:schema_version>
     <oval:timestamp>2021-03-02T15:45:39</oval:timestamp>
   </oval-def:generator>
@@ -21,6 +21,7 @@
         <oval-def:criteria operator="OR">
           <oval-def:criterion comment="/run/ostree-booted exists, suggesting that we are in a running bootc environment" test_ref="oval:ssg-bootc_platform_test_run_ostree_booted_exists:tst:1"/>
           <oval-def:criterion comment="/ostree symlink exists, suggesting that we are in a bootc environment being built and hardened" test_ref="oval:ssg-bootc_platform_test_ostree_symlink_exists:tst:1"/>
+          <oval-def:criterion comment="/ostree symlink with an existing target exists, suggesting that we are in a bootc environment being built and hardened" test_ref="oval:ssg-bootc_platform_test_ostree_symlink_with_target_exists:tst:1"/>
         </oval-def:criteria>
         <oval-def:criterion comment="openshift-kubelet is not installed" test_ref="oval:ssg-bootc_platform_test_openshift_kubelet_removed:tst:1"/>
       </oval-def:criteria>
@@ -80,6 +81,34 @@
       </oval-def:metadata>
       <oval-def:criteria operator="AND">
         <oval-def:extend_definition negate="true" comment="If environment is not a container, it is machine" definition_ref="oval:ssg-installed_env_is_a_container:def:1"/>
+      </oval-def:criteria>
+    </oval-def:definition>
+    <oval-def:definition id="oval:ssg-krb5_server_older_than_1_17_18:def:1" version="1" class="inventory">
+      <oval-def:metadata>
+        <oval-def:title>Kerberos server is older than 1.17-18</oval-def:title>
+        <oval-def:affected family="unix">
+          <oval-def:platform>AlmaLinux OS 9</oval-def:platform>
+        </oval-def:affected>
+        <oval-def:reference ref_id="cpe:/a:krb5_server_older_than_1_17-18" source="CPE"/>
+        <oval-def:description>Check if version of Kerberos server is lesser than 1.17-18
+            </oval-def:description>
+      </oval-def:metadata>
+      <oval-def:criteria comment="Kerberos server version is lesser than 1.17-18" operator="OR">
+        <oval-def:criterion comment="Check if version of Kerberos server is lesser than 1.17-18" test_ref="oval:ssg-test_krb5_server_version_1_17_18:tst:1"/>
+      </oval-def:criteria>
+    </oval-def:definition>
+    <oval-def:definition id="oval:ssg-krb5_workstation_older_than_1_17_18:def:1" version="1" class="inventory">
+      <oval-def:metadata>
+        <oval-def:title>Kerberos workstation is older than 1.17-18</oval-def:title>
+        <oval-def:affected family="unix">
+          <oval-def:platform>AlmaLinux OS 9</oval-def:platform>
+        </oval-def:affected>
+        <oval-def:reference ref_id="cpe:/a:krb5_workstation_older_than_1_17-18" source="CPE"/>
+        <oval-def:description>Check if version of Kerberos workstation is lesser than 1.17-18
+            </oval-def:description>
+      </oval-def:metadata>
+      <oval-def:criteria comment="Kerberos workstation version is lesser than 1.17-18" operator="OR">
+        <oval-def:criterion comment="Check if version of Kerberos workstation is lesser than 1.17-18" test_ref="oval:ssg-test_krb5_workstation_version_1_17_18:tst:1"/>
       </oval-def:criteria>
     </oval-def:definition>
     <oval-def:definition id="oval:ssg-nfs_mount_defined:def:1" version="1" class="inventory">
@@ -193,6 +222,32 @@
       </oval-def:metadata>
       <oval-def:criteria operator="AND">
         <oval-def:criterion comment="Identification provider is set to ldap within /etc/sssd/sssd.conf" test_ref="oval:ssg-test_id_provider_is_set_to_ldap:tst:1"/>
+      </oval-def:criteria>
+    </oval-def:definition>
+    <oval-def:definition id="oval:ssg-system_boot_mode_is_non_uefi:def:1" version="1" class="inventory">
+      <oval-def:metadata>
+        <oval-def:title>Non-UEFI system boot mode check</oval-def:title>
+        <oval-def:affected family="unix">
+          <oval-def:platform>AlmaLinux OS 9</oval-def:platform>
+        </oval-def:affected>
+        <oval-def:reference ref_id="cpe:/a:non-uefi" source="CPE"/>
+        <oval-def:description>Check if System boot mode is non-UEFI.</oval-def:description>
+      </oval-def:metadata>
+      <oval-def:criteria operator="AND">
+        <oval-def:extend_definition negate="true" comment="Pass if System boot mode is non-UEFI" definition_ref="oval:ssg-system_boot_mode_is_uefi:def:1"/>
+      </oval-def:criteria>
+    </oval-def:definition>
+    <oval-def:definition id="oval:ssg-system_boot_mode_is_uefi:def:1" version="1" class="inventory">
+      <oval-def:metadata>
+        <oval-def:title>UEFI system boot mode check</oval-def:title>
+        <oval-def:affected family="unix">
+          <oval-def:platform>AlmaLinux OS 9</oval-def:platform>
+        </oval-def:affected>
+        <oval-def:reference ref_id="cpe:/a:uefi" source="CPE"/>
+        <oval-def:description>Check if system boot mode is UEFI.</oval-def:description>
+      </oval-def:metadata>
+      <oval-def:criteria operator="AND">
+        <oval-def:criterion comment="check if /sys/firmware/efi folder exists" test_ref="oval:ssg-test_efi_dir_existence:tst:1"/>
       </oval-def:criteria>
     </oval-def:definition>
     <oval-def:definition id="oval:ssg-system_with_kernel:def:1" version="1" class="inventory">
@@ -427,6 +482,19 @@
         <oval-def:criterion comment="The operating system Oracle Linux of version greater than or equal 8.7 is installed" test_ref="oval:ssg-test_os_linux_ol_gt_or_eq_8_7_gt_or_eq_8_7:tst:1"/>
       </oval-def:criteria>
     </oval-def:definition>
+    <oval-def:definition id="oval:ssg-os_linux_ol_gt_or_eq_9_0:def:1" version="1" class="inventory">
+      <oval-def:metadata>
+        <oval-def:title>Operating System is ol</oval-def:title>
+        <oval-def:affected family="unix">
+          <oval-def:platform>AlmaLinux OS 9</oval-def:platform>
+        </oval-def:affected>
+        <oval-def:description>The installed operating system is Oracle Linux</oval-def:description>
+      </oval-def:metadata>
+      <oval-def:criteria operator="AND">
+        <oval-def:criterion comment="The operating system installed on the system is Oracle Linux" test_ref="oval:ssg-test_os_id_is_os_linux_ol_gt_or_eq_9_0:tst:1"/>
+        <oval-def:criterion comment="The operating system Oracle Linux of version greater than or equal 9.0 is installed" test_ref="oval:ssg-test_os_linux_ol_gt_or_eq_9_0_gt_or_eq_9_0:tst:1"/>
+      </oval-def:criteria>
+    </oval-def:definition>
     <oval-def:definition id="oval:ssg-os_linux_rhel_gt_or_eq_8_7:def:1" version="1" class="inventory">
       <oval-def:metadata>
         <oval-def:title>Operating System is rhel</oval-def:title>
@@ -438,6 +506,32 @@
       <oval-def:criteria operator="AND">
         <oval-def:criterion comment="The operating system installed on the system is Red Hat Enterprise Linux" test_ref="oval:ssg-test_os_id_is_os_linux_rhel_gt_or_eq_8_7:tst:1"/>
         <oval-def:criterion comment="The operating system Red Hat Enterprise Linux of version greater than or equal 8.7 is installed" test_ref="oval:ssg-test_os_linux_rhel_gt_or_eq_8_7_gt_or_eq_8_7:tst:1"/>
+      </oval-def:criteria>
+    </oval-def:definition>
+    <oval-def:definition id="oval:ssg-os_linux_rhel_gt_or_eq_9_0:def:1" version="1" class="inventory">
+      <oval-def:metadata>
+        <oval-def:title>Operating System is rhel</oval-def:title>
+        <oval-def:affected family="unix">
+          <oval-def:platform>AlmaLinux OS 9</oval-def:platform>
+        </oval-def:affected>
+        <oval-def:description>The installed operating system is Red Hat Enterprise Linux</oval-def:description>
+      </oval-def:metadata>
+      <oval-def:criteria operator="AND">
+        <oval-def:criterion comment="The operating system installed on the system is Red Hat Enterprise Linux" test_ref="oval:ssg-test_os_id_is_os_linux_rhel_gt_or_eq_9_0:tst:1"/>
+        <oval-def:criterion comment="The operating system Red Hat Enterprise Linux of version greater than or equal 9.0 is installed" test_ref="oval:ssg-test_os_linux_rhel_gt_or_eq_9_0_gt_or_eq_9_0:tst:1"/>
+      </oval-def:criteria>
+    </oval-def:definition>
+    <oval-def:definition id="oval:ssg-os_linux_rhel_le_or_eq_8_4:def:1" version="1" class="inventory">
+      <oval-def:metadata>
+        <oval-def:title>Operating System is rhel</oval-def:title>
+        <oval-def:affected family="unix">
+          <oval-def:platform>AlmaLinux OS 9</oval-def:platform>
+        </oval-def:affected>
+        <oval-def:description>The installed operating system is Red Hat Enterprise Linux</oval-def:description>
+      </oval-def:metadata>
+      <oval-def:criteria operator="AND">
+        <oval-def:criterion comment="The operating system installed on the system is Red Hat Enterprise Linux" test_ref="oval:ssg-test_os_id_is_os_linux_rhel_le_or_eq_8_4:tst:1"/>
+        <oval-def:criterion comment="The operating system Red Hat Enterprise Linux of version less than or equal 8.4 is installed" test_ref="oval:ssg-test_os_linux_rhel_le_or_eq_8_4_le_or_eq_8_4:tst:1"/>
       </oval-def:criteria>
     </oval-def:definition>
     <oval-def:definition id="oval:ssg-os_linux_rhel_ne_9_0:def:1" version="1" class="inventory">
@@ -464,6 +558,18 @@
       <oval-def:criteria operator="AND">
         <oval-def:criterion comment="The operating system installed on the system is SUSE Linux Enterprise Server" test_ref="oval:ssg-test_os_id_is_os_linux_sles_gt_or_eq_15:tst:1"/>
         <oval-def:criterion comment="The operating system SUSE Linux Enterprise Server of version greater than or equal 15 is installed" test_ref="oval:ssg-test_os_linux_sles_gt_or_eq_15_gt_or_eq_15:tst:1"/>
+      </oval-def:criteria>
+    </oval-def:definition>
+    <oval-def:definition id="oval:ssg-package_aide:def:1" version="1" class="inventory">
+      <oval-def:metadata>
+        <oval-def:title>Package aide is installed</oval-def:title>
+        <oval-def:affected family="unix">
+          <oval-def:platform>AlmaLinux OS 9</oval-def:platform>
+        </oval-def:affected>
+        <oval-def:description>The RPM package aide should be installed.</oval-def:description>
+      </oval-def:metadata>
+      <oval-def:criteria operator="AND">
+        <oval-def:criterion comment="Platform package aide is installed" test_ref="oval:ssg-inventory_test_package_aide_installed:tst:1"/>
       </oval-def:criteria>
     </oval-def:definition>
     <oval-def:definition id="oval:ssg-package_audit:def:1" version="1" class="inventory">
@@ -586,6 +692,18 @@
         <oval-def:criterion comment="Platform package iptables is installed" test_ref="oval:ssg-inventory_test_package_iptables_installed:tst:1"/>
       </oval-def:criteria>
     </oval-def:definition>
+    <oval-def:definition id="oval:ssg-package_krb5-libs:def:1" version="1" class="inventory">
+      <oval-def:metadata>
+        <oval-def:title>Package krb5-libs is installed</oval-def:title>
+        <oval-def:affected family="unix">
+          <oval-def:platform>AlmaLinux OS 9</oval-def:platform>
+        </oval-def:affected>
+        <oval-def:description>The RPM package krb5-libs should be installed.</oval-def:description>
+      </oval-def:metadata>
+      <oval-def:criteria operator="AND">
+        <oval-def:criterion comment="Platform package krb5-libs is installed" test_ref="oval:ssg-inventory_test_package_krb5-libs_installed:tst:1"/>
+      </oval-def:criteria>
+    </oval-def:definition>
     <oval-def:definition id="oval:ssg-package_libpwquality:def:1" version="1" class="inventory">
       <oval-def:metadata>
         <oval-def:title>Package libpwquality is installed</oval-def:title>
@@ -632,6 +750,18 @@
       </oval-def:metadata>
       <oval-def:criteria operator="AND">
         <oval-def:criterion comment="Platform package logrotate is installed" test_ref="oval:ssg-inventory_test_package_logrotate_installed:tst:1"/>
+      </oval-def:criteria>
+    </oval-def:definition>
+    <oval-def:definition id="oval:ssg-package_net-snmp:def:1" version="1" class="inventory">
+      <oval-def:metadata>
+        <oval-def:title>Package net-snmp is installed</oval-def:title>
+        <oval-def:affected family="unix">
+          <oval-def:platform>AlmaLinux OS 9</oval-def:platform>
+        </oval-def:affected>
+        <oval-def:description>The RPM package net-snmp should be installed.</oval-def:description>
+      </oval-def:metadata>
+      <oval-def:criteria operator="AND">
+        <oval-def:criterion comment="Platform package net-snmp is installed" test_ref="oval:ssg-inventory_test_package_net-snmp_installed:tst:1"/>
       </oval-def:criteria>
     </oval-def:definition>
     <oval-def:definition id="oval:ssg-package_networkmanager:def:1" version="1" class="inventory">
@@ -694,6 +824,18 @@
         <oval-def:criterion comment="Platform package openssh-server of version less than 7.0 is installed" test_ref="oval:ssg-inventory_test_package_openssh-server_le_7_0_le_7_0_installed:tst:1"/>
       </oval-def:criteria>
     </oval-def:definition>
+    <oval-def:definition id="oval:ssg-package_openssh-server_le_7_5:def:1" version="1" class="inventory">
+      <oval-def:metadata>
+        <oval-def:title>Package openssh-server is installed</oval-def:title>
+        <oval-def:affected family="unix">
+          <oval-def:platform>AlmaLinux OS 9</oval-def:platform>
+        </oval-def:affected>
+        <oval-def:description>The RPM package openssh-server version less than 7.5 should be installed.</oval-def:description>
+      </oval-def:metadata>
+      <oval-def:criteria operator="AND">
+        <oval-def:criterion comment="Platform package openssh-server of version less than 7.5 is installed" test_ref="oval:ssg-inventory_test_package_openssh-server_le_7_5_le_7_5_installed:tst:1"/>
+      </oval-def:criteria>
+    </oval-def:definition>
     <oval-def:definition id="oval:ssg-package_openssh:def:1" version="1" class="inventory">
       <oval-def:metadata>
         <oval-def:title>Package openssh is installed</oval-def:title>
@@ -704,6 +846,18 @@
       </oval-def:metadata>
       <oval-def:criteria operator="AND">
         <oval-def:criterion comment="Platform package openssh is installed" test_ref="oval:ssg-inventory_test_package_openssh_installed:tst:1"/>
+      </oval-def:criteria>
+    </oval-def:definition>
+    <oval-def:definition id="oval:ssg-package_openssl:def:1" version="1" class="inventory">
+      <oval-def:metadata>
+        <oval-def:title>Package openssl is installed</oval-def:title>
+        <oval-def:affected family="unix">
+          <oval-def:platform>AlmaLinux OS 9</oval-def:platform>
+        </oval-def:affected>
+        <oval-def:description>The RPM package openssl should be installed.</oval-def:description>
+      </oval-def:metadata>
+      <oval-def:criteria operator="AND">
+        <oval-def:criterion comment="Platform package openssl is installed" test_ref="oval:ssg-inventory_test_package_openssl_installed:tst:1"/>
       </oval-def:criteria>
     </oval-def:definition>
     <oval-def:definition id="oval:ssg-package_pam:def:1" version="1" class="inventory">
@@ -790,6 +944,30 @@
         <oval-def:criterion comment="Platform package shadow-utils is installed" test_ref="oval:ssg-inventory_test_package_shadow-utils_installed:tst:1"/>
       </oval-def:criteria>
     </oval-def:definition>
+    <oval-def:definition id="oval:ssg-package_snmpd:def:1" version="1" class="inventory">
+      <oval-def:metadata>
+        <oval-def:title>Package net-snmp is installed</oval-def:title>
+        <oval-def:affected family="unix">
+          <oval-def:platform>AlmaLinux OS 9</oval-def:platform>
+        </oval-def:affected>
+        <oval-def:description>The RPM package net-snmp should be installed.</oval-def:description>
+      </oval-def:metadata>
+      <oval-def:criteria operator="AND">
+        <oval-def:criterion comment="Platform package net-snmp is installed" test_ref="oval:ssg-inventory_test_package_snmpd_installed:tst:1"/>
+      </oval-def:criteria>
+    </oval-def:definition>
+    <oval-def:definition id="oval:ssg-package_squid:def:1" version="1" class="inventory">
+      <oval-def:metadata>
+        <oval-def:title>Package squid is installed</oval-def:title>
+        <oval-def:affected family="unix">
+          <oval-def:platform>AlmaLinux OS 9</oval-def:platform>
+        </oval-def:affected>
+        <oval-def:description>The RPM package squid should be installed.</oval-def:description>
+      </oval-def:metadata>
+      <oval-def:criteria operator="AND">
+        <oval-def:criterion comment="Platform package squid is installed" test_ref="oval:ssg-inventory_test_package_squid_installed:tst:1"/>
+      </oval-def:criteria>
+    </oval-def:definition>
     <oval-def:definition id="oval:ssg-package_sssd:def:1" version="1" class="inventory">
       <oval-def:metadata>
         <oval-def:title>Package sssd-common is installed</oval-def:title>
@@ -812,6 +990,18 @@
       </oval-def:metadata>
       <oval-def:criteria operator="AND">
         <oval-def:criterion comment="Platform package sudo is installed" test_ref="oval:ssg-inventory_test_package_sudo_installed:tst:1"/>
+      </oval-def:criteria>
+    </oval-def:definition>
+    <oval-def:definition id="oval:ssg-package_systemd-journal-remote:def:1" version="1" class="inventory">
+      <oval-def:metadata>
+        <oval-def:title>Package systemd-journal-remote is installed</oval-def:title>
+        <oval-def:affected family="unix">
+          <oval-def:platform>AlmaLinux OS 9</oval-def:platform>
+        </oval-def:affected>
+        <oval-def:description>The RPM package systemd-journal-remote should be installed.</oval-def:description>
+      </oval-def:metadata>
+      <oval-def:criteria operator="AND">
+        <oval-def:criterion comment="Platform package systemd-journal-remote is installed" test_ref="oval:ssg-inventory_test_package_systemd-journal-remote_installed:tst:1"/>
       </oval-def:criteria>
     </oval-def:definition>
     <oval-def:definition id="oval:ssg-package_systemd:def:1" version="1" class="inventory">
@@ -850,6 +1040,30 @@
         <oval-def:criterion comment="Platform package telnet-server is installed" test_ref="oval:ssg-inventory_test_package_telnet-server_installed:tst:1"/>
       </oval-def:criteria>
     </oval-def:definition>
+    <oval-def:definition id="oval:ssg-package_tftp-server:def:1" version="1" class="inventory">
+      <oval-def:metadata>
+        <oval-def:title>Package tftp-server is installed</oval-def:title>
+        <oval-def:affected family="unix">
+          <oval-def:platform>AlmaLinux OS 9</oval-def:platform>
+        </oval-def:affected>
+        <oval-def:description>The RPM package tftp-server should be installed.</oval-def:description>
+      </oval-def:metadata>
+      <oval-def:criteria operator="AND">
+        <oval-def:criterion comment="Platform package tftp-server is installed" test_ref="oval:ssg-inventory_test_package_tftp-server_installed:tst:1"/>
+      </oval-def:criteria>
+    </oval-def:definition>
+    <oval-def:definition id="oval:ssg-package_tmux:def:1" version="1" class="inventory">
+      <oval-def:metadata>
+        <oval-def:title>Package tmux is installed</oval-def:title>
+        <oval-def:affected family="unix">
+          <oval-def:platform>AlmaLinux OS 9</oval-def:platform>
+        </oval-def:affected>
+        <oval-def:description>The RPM package tmux should be installed.</oval-def:description>
+      </oval-def:metadata>
+      <oval-def:criteria operator="AND">
+        <oval-def:criterion comment="Platform package tmux is installed" test_ref="oval:ssg-inventory_test_package_tmux_installed:tst:1"/>
+      </oval-def:criteria>
+    </oval-def:definition>
     <oval-def:definition id="oval:ssg-package_ufw:def:1" version="1" class="inventory">
       <oval-def:metadata>
         <oval-def:title>Package ufw is installed</oval-def:title>
@@ -872,6 +1086,25 @@
       </oval-def:metadata>
       <oval-def:criteria operator="AND">
         <oval-def:criterion comment="Platform package usbguard is installed" test_ref="oval:ssg-inventory_test_package_usbguard_installed:tst:1"/>
+      </oval-def:criteria>
+    </oval-def:definition>
+    <oval-def:definition id="oval:ssg-service_disabled_firewalld:def:1" version="1" class="inventory">
+      <oval-def:metadata>
+        <oval-def:title>The firewalld is disabled on the system</oval-def:title>
+        <oval-def:affected family="unix">
+          <oval-def:platform>AlmaLinux OS 9</oval-def:platform>
+        </oval-def:affected>
+        <oval-def:description>The firewalld service should be disabled.</oval-def:description>
+      </oval-def:metadata>
+      <oval-def:criteria comment="package firewalld removed or service firewalld is not configured to start" operator="OR">
+        <oval-def:criterion comment="firewalld removed" test_ref="oval:ssg-service_disabled_firewalldtest_service_firewalld_package_firewalld_removed:tst:1"/>
+        <oval-def:criteria comment="service is not present or not configured" operator="OR">
+          <oval-def:criteria comment="service firewalld is not configured to start" operator="AND">
+            <oval-def:criterion comment="firewalld is not running" test_ref="oval:ssg-test_service_not_running_service_disabled_firewalld_firewalld:tst:1"/>
+            <oval-def:criterion comment="Property LoadState of service firewalld is masked" test_ref="oval:ssg-test_service_loadstate_is_masked_service_disabled_firewalld_firewalld:tst:1"/>
+          </oval-def:criteria>
+          <oval-def:criterion comment="firewalld is not found" test_ref="oval:ssg-test_service_not_found_service_disabled_firewalld_firewalld:tst:1"/>
+        </oval-def:criteria>
       </oval-def:criteria>
     </oval-def:definition>
     <oval-def:definition id="oval:ssg-service_disabled_iptables:def:1" version="1" class="inventory">
@@ -930,6 +1163,9 @@
       <unix:object object_ref="oval:ssg-bootc_platform_obj_ostree_symlink_exists:obj:1"/>
       <unix:state state_ref="oval:ssg-bootc_platform_ste_ostree_symlink_exists:ste:1"/>
     </unix:file_test>
+    <unix:symlink_test id="oval:ssg-bootc_platform_test_ostree_symlink_with_target_exists:tst:1" version="1" check="all" comment="The file /ostree is a symlink to an existing target" check_existence="all_exist" state_operator="AND">
+      <unix:object object_ref="oval:ssg-bootc_platform_obj_ostree_symlink_with_target_exists:obj:1"/>
+    </unix:symlink_test>
     <linux:rpminfo_test id="oval:ssg-test_env_has_grub2_installed:tst:1" version="1" check="all" comment="system has package grub2-common installed" state_operator="AND">
       <linux:object object_ref="oval:ssg-obj_env_has_grub2_installed:obj:1"/>
     </linux:rpminfo_test>
@@ -945,6 +1181,14 @@
     <unix:file_test id="oval:ssg-test_installed_env_is_a_podman_container:tst:1" version="1" check="all" comment="Check if /run/.containerenv exists" check_existence="all_exist" state_operator="AND">
       <unix:object object_ref="oval:ssg-object_installed_env_is_a_podman_container:obj:1"/>
     </unix:file_test>
+    <linux:rpminfo_test id="oval:ssg-test_krb5_server_version_1_17_18:tst:1" version="1" check="all" comment="Kerberos server version is lesser than 1.17-18" state_operator="AND">
+      <linux:object object_ref="oval:ssg-obj_krb5_server_version_1_17_18:obj:1"/>
+      <linux:state state_ref="oval:ssg-state_krb5_server_version_1_17_18:ste:1"/>
+    </linux:rpminfo_test>
+    <linux:rpminfo_test id="oval:ssg-test_krb5_workstation_version_1_17_18:tst:1" version="1" check="all" comment="Kerberos workstation version is lesser than 1.17-18" state_operator="AND">
+      <linux:object object_ref="oval:ssg-obj_krb5_workstation_version_1_17_18:obj:1"/>
+      <linux:state state_ref="oval:ssg-state_krb5_workstation_version_1_17_18:ste:1"/>
+    </linux:rpminfo_test>
     <ind:textfilecontent54_test id="oval:ssg-test_nfs_mount_exists:tst:1" version="1" check="all" comment="at least one nfs is defined" state_operator="AND">
       <ind:object object_ref="oval:ssg-object_nfs_mount_defined:obj:1"/>
     </ind:textfilecontent54_test>
@@ -974,6 +1218,9 @@
     <ind:textfilecontent54_test id="oval:ssg-test_id_provider_is_set_to_ldap:tst:1" version="1" check="all" comment="SSSD Configuration is set to use LDAP" check_existence="all_exist" state_operator="AND">
       <ind:object object_ref="oval:ssg-object_id_provider_is_set_to_ldap:obj:1"/>
     </ind:textfilecontent54_test>
+    <unix:file_test id="oval:ssg-test_efi_dir_existence:tst:1" version="1" check="all" comment="Verify if /sys/firmware/efi folder exists" state_operator="AND">
+      <unix:object object_ref="oval:ssg-object_file_sys_firmware_efi:obj:1"/>
+    </unix:file_test>
     <linux:rpminfo_test id="oval:ssg-inventory_test_kernel_installed:tst:1" version="1" check="all" comment="package kernel is installed" check_existence="all_exist" state_operator="AND">
       <linux:object object_ref="oval:ssg-obj_inventory_test_kernel_installed:obj:1"/>
     </linux:rpminfo_test>
@@ -1061,6 +1308,14 @@
       <ind:object object_ref="oval:ssg-obj_os_linux_ol_gt_or_eq_8_7_gt_or_eq_8_7:obj:1"/>
       <ind:state state_ref="oval:ssg-state_os_linux_ol_gt_or_eq_8_7_gt_or_eq_8_7:ste:1"/>
     </ind:textfilecontent54_test>
+    <ind:textfilecontent54_test id="oval:ssg-test_os_id_is_os_linux_ol_gt_or_eq_9_0:tst:1" version="1" check="all" comment="ID in os-release is ol" state_operator="AND">
+      <ind:object object_ref="oval:ssg-obj_os_id_is_os_linux_ol_gt_or_eq_9_0:obj:1"/>
+      <ind:state state_ref="oval:ssg-state_os_id_is_os_linux_ol_gt_or_eq_9_0:ste:1"/>
+    </ind:textfilecontent54_test>
+    <ind:textfilecontent54_test id="oval:ssg-test_os_linux_ol_gt_or_eq_9_0_gt_or_eq_9_0:tst:1" version="1" check="all" comment="VERSION_ID in os-release is greater than or equal 9.0" state_operator="AND">
+      <ind:object object_ref="oval:ssg-obj_os_linux_ol_gt_or_eq_9_0_gt_or_eq_9_0:obj:1"/>
+      <ind:state state_ref="oval:ssg-state_os_linux_ol_gt_or_eq_9_0_gt_or_eq_9_0:ste:1"/>
+    </ind:textfilecontent54_test>
     <ind:textfilecontent54_test id="oval:ssg-test_os_id_is_os_linux_rhel_gt_or_eq_8_7:tst:1" version="1" check="all" comment="ID in os-release is rhel" state_operator="AND">
       <ind:object object_ref="oval:ssg-obj_os_id_is_os_linux_rhel_gt_or_eq_8_7:obj:1"/>
       <ind:state state_ref="oval:ssg-state_os_id_is_os_linux_rhel_gt_or_eq_8_7:ste:1"/>
@@ -1068,6 +1323,22 @@
     <ind:textfilecontent54_test id="oval:ssg-test_os_linux_rhel_gt_or_eq_8_7_gt_or_eq_8_7:tst:1" version="1" check="all" comment="VERSION_ID in os-release is greater than or equal 8.7" state_operator="AND">
       <ind:object object_ref="oval:ssg-obj_os_linux_rhel_gt_or_eq_8_7_gt_or_eq_8_7:obj:1"/>
       <ind:state state_ref="oval:ssg-state_os_linux_rhel_gt_or_eq_8_7_gt_or_eq_8_7:ste:1"/>
+    </ind:textfilecontent54_test>
+    <ind:textfilecontent54_test id="oval:ssg-test_os_id_is_os_linux_rhel_gt_or_eq_9_0:tst:1" version="1" check="all" comment="ID in os-release is rhel" state_operator="AND">
+      <ind:object object_ref="oval:ssg-obj_os_id_is_os_linux_rhel_gt_or_eq_9_0:obj:1"/>
+      <ind:state state_ref="oval:ssg-state_os_id_is_os_linux_rhel_gt_or_eq_9_0:ste:1"/>
+    </ind:textfilecontent54_test>
+    <ind:textfilecontent54_test id="oval:ssg-test_os_linux_rhel_gt_or_eq_9_0_gt_or_eq_9_0:tst:1" version="1" check="all" comment="VERSION_ID in os-release is greater than or equal 9.0" state_operator="AND">
+      <ind:object object_ref="oval:ssg-obj_os_linux_rhel_gt_or_eq_9_0_gt_or_eq_9_0:obj:1"/>
+      <ind:state state_ref="oval:ssg-state_os_linux_rhel_gt_or_eq_9_0_gt_or_eq_9_0:ste:1"/>
+    </ind:textfilecontent54_test>
+    <ind:textfilecontent54_test id="oval:ssg-test_os_id_is_os_linux_rhel_le_or_eq_8_4:tst:1" version="1" check="all" comment="ID in os-release is rhel" state_operator="AND">
+      <ind:object object_ref="oval:ssg-obj_os_id_is_os_linux_rhel_le_or_eq_8_4:obj:1"/>
+      <ind:state state_ref="oval:ssg-state_os_id_is_os_linux_rhel_le_or_eq_8_4:ste:1"/>
+    </ind:textfilecontent54_test>
+    <ind:textfilecontent54_test id="oval:ssg-test_os_linux_rhel_le_or_eq_8_4_le_or_eq_8_4:tst:1" version="1" check="all" comment="VERSION_ID in os-release is less than or equal 8.4" state_operator="AND">
+      <ind:object object_ref="oval:ssg-obj_os_linux_rhel_le_or_eq_8_4_le_or_eq_8_4:obj:1"/>
+      <ind:state state_ref="oval:ssg-state_os_linux_rhel_le_or_eq_8_4_le_or_eq_8_4:ste:1"/>
     </ind:textfilecontent54_test>
     <ind:textfilecontent54_test id="oval:ssg-test_os_id_is_os_linux_rhel_ne_9_0:tst:1" version="1" check="all" comment="ID in os-release is rhel" state_operator="AND">
       <ind:object object_ref="oval:ssg-obj_os_id_is_os_linux_rhel_ne_9_0:obj:1"/>
@@ -1085,6 +1356,9 @@
       <ind:object object_ref="oval:ssg-obj_os_linux_sles_gt_or_eq_15_gt_or_eq_15:obj:1"/>
       <ind:state state_ref="oval:ssg-state_os_linux_sles_gt_or_eq_15_gt_or_eq_15:ste:1"/>
     </ind:textfilecontent54_test>
+    <linux:rpminfo_test id="oval:ssg-inventory_test_package_aide_installed:tst:1" version="1" check="all" comment="package aide is installed" check_existence="all_exist" state_operator="AND">
+      <linux:object object_ref="oval:ssg-obj_inventory_test_package_aide_installed:obj:1"/>
+    </linux:rpminfo_test>
     <linux:rpminfo_test id="oval:ssg-inventory_test_package_audit_installed:tst:1" version="1" check="all" comment="package audit is installed" check_existence="all_exist" state_operator="AND">
       <linux:object object_ref="oval:ssg-obj_inventory_test_package_audit_installed:obj:1"/>
     </linux:rpminfo_test>
@@ -1115,6 +1389,9 @@
     <linux:rpminfo_test id="oval:ssg-inventory_test_package_iptables_installed:tst:1" version="1" check="all" comment="package iptables is installed" check_existence="all_exist" state_operator="AND">
       <linux:object object_ref="oval:ssg-obj_inventory_test_package_iptables_installed:obj:1"/>
     </linux:rpminfo_test>
+    <linux:rpminfo_test id="oval:ssg-inventory_test_package_krb5-libs_installed:tst:1" version="1" check="all" comment="package krb5-libs is installed" check_existence="all_exist" state_operator="AND">
+      <linux:object object_ref="oval:ssg-obj_inventory_test_package_krb5-libs_installed:obj:1"/>
+    </linux:rpminfo_test>
     <linux:rpminfo_test id="oval:ssg-inventory_test_package_libpwquality_installed:tst:1" version="1" check="all" comment="package libpwquality is installed" check_existence="all_exist" state_operator="AND">
       <linux:object object_ref="oval:ssg-obj_inventory_test_package_libpwquality_installed:obj:1"/>
     </linux:rpminfo_test>
@@ -1126,6 +1403,9 @@
     </linux:rpminfo_test>
     <linux:rpminfo_test id="oval:ssg-inventory_test_package_logrotate_installed:tst:1" version="1" check="all" comment="package logrotate is installed" check_existence="all_exist" state_operator="AND">
       <linux:object object_ref="oval:ssg-obj_inventory_test_package_logrotate_installed:obj:1"/>
+    </linux:rpminfo_test>
+    <linux:rpminfo_test id="oval:ssg-inventory_test_package_net-snmp_installed:tst:1" version="1" check="all" comment="package net-snmp is installed" check_existence="all_exist" state_operator="AND">
+      <linux:object object_ref="oval:ssg-obj_inventory_test_package_net-snmp_installed:obj:1"/>
     </linux:rpminfo_test>
     <linux:rpminfo_test id="oval:ssg-inventory_test_package_networkmanager_installed:tst:1" version="1" check="all" comment="package NetworkManager is installed" check_existence="all_exist" state_operator="AND">
       <linux:object object_ref="oval:ssg-obj_inventory_test_package_networkmanager_installed:obj:1"/>
@@ -1143,8 +1423,15 @@
       <linux:object object_ref="oval:ssg-obj_inventory_test_package_openssh-server_le_7_0_le_7_0_installed:obj:1"/>
       <linux:state state_ref="oval:ssg-ste_inventory_test_package_openssh-server_le_7_0_le_7_0_installed:ste:1"/>
     </linux:rpminfo_test>
+    <linux:rpminfo_test id="oval:ssg-inventory_test_package_openssh-server_le_7_5_le_7_5_installed:tst:1" version="1" check="all" comment="package openssh-server is installed" check_existence="all_exist" state_operator="AND">
+      <linux:object object_ref="oval:ssg-obj_inventory_test_package_openssh-server_le_7_5_le_7_5_installed:obj:1"/>
+      <linux:state state_ref="oval:ssg-ste_inventory_test_package_openssh-server_le_7_5_le_7_5_installed:ste:1"/>
+    </linux:rpminfo_test>
     <linux:rpminfo_test id="oval:ssg-inventory_test_package_openssh_installed:tst:1" version="1" check="all" comment="package openssh is installed" check_existence="all_exist" state_operator="AND">
       <linux:object object_ref="oval:ssg-obj_inventory_test_package_openssh_installed:obj:1"/>
+    </linux:rpminfo_test>
+    <linux:rpminfo_test id="oval:ssg-inventory_test_package_openssl_installed:tst:1" version="1" check="all" comment="package openssl is installed" check_existence="all_exist" state_operator="AND">
+      <linux:object object_ref="oval:ssg-obj_inventory_test_package_openssl_installed:obj:1"/>
     </linux:rpminfo_test>
     <linux:rpminfo_test id="oval:ssg-inventory_test_package_pam_installed:tst:1" version="1" check="all" comment="package pam is installed" check_existence="all_exist" state_operator="AND">
       <linux:object object_ref="oval:ssg-obj_inventory_test_package_pam_installed:obj:1"/>
@@ -1167,11 +1454,20 @@
     <linux:rpminfo_test id="oval:ssg-inventory_test_package_shadow-utils_installed:tst:1" version="1" check="all" comment="package shadow-utils is installed" check_existence="all_exist" state_operator="AND">
       <linux:object object_ref="oval:ssg-obj_inventory_test_package_shadow-utils_installed:obj:1"/>
     </linux:rpminfo_test>
+    <linux:rpminfo_test id="oval:ssg-inventory_test_package_snmpd_installed:tst:1" version="1" check="all" comment="package net-snmp is installed" check_existence="all_exist" state_operator="AND">
+      <linux:object object_ref="oval:ssg-obj_inventory_test_package_snmpd_installed:obj:1"/>
+    </linux:rpminfo_test>
+    <linux:rpminfo_test id="oval:ssg-inventory_test_package_squid_installed:tst:1" version="1" check="all" comment="package squid is installed" check_existence="all_exist" state_operator="AND">
+      <linux:object object_ref="oval:ssg-obj_inventory_test_package_squid_installed:obj:1"/>
+    </linux:rpminfo_test>
     <linux:rpminfo_test id="oval:ssg-inventory_test_package_sssd_installed:tst:1" version="1" check="all" comment="package sssd-common is installed" check_existence="all_exist" state_operator="AND">
       <linux:object object_ref="oval:ssg-obj_inventory_test_package_sssd_installed:obj:1"/>
     </linux:rpminfo_test>
     <linux:rpminfo_test id="oval:ssg-inventory_test_package_sudo_installed:tst:1" version="1" check="all" comment="package sudo is installed" check_existence="all_exist" state_operator="AND">
       <linux:object object_ref="oval:ssg-obj_inventory_test_package_sudo_installed:obj:1"/>
+    </linux:rpminfo_test>
+    <linux:rpminfo_test id="oval:ssg-inventory_test_package_systemd-journal-remote_installed:tst:1" version="1" check="all" comment="package systemd-journal-remote is installed" check_existence="all_exist" state_operator="AND">
+      <linux:object object_ref="oval:ssg-obj_inventory_test_package_systemd-journal-remote_installed:obj:1"/>
     </linux:rpminfo_test>
     <linux:rpminfo_test id="oval:ssg-inventory_test_package_systemd_installed:tst:1" version="1" check="all" comment="package systemd is installed" check_existence="all_exist" state_operator="AND">
       <linux:object object_ref="oval:ssg-obj_inventory_test_package_systemd_installed:obj:1"/>
@@ -1182,11 +1478,32 @@
     <linux:rpminfo_test id="oval:ssg-inventory_test_package_telnet-server_installed:tst:1" version="1" check="all" comment="package telnet-server is installed" check_existence="all_exist" state_operator="AND">
       <linux:object object_ref="oval:ssg-obj_inventory_test_package_telnet-server_installed:obj:1"/>
     </linux:rpminfo_test>
+    <linux:rpminfo_test id="oval:ssg-inventory_test_package_tftp-server_installed:tst:1" version="1" check="all" comment="package tftp-server is installed" check_existence="all_exist" state_operator="AND">
+      <linux:object object_ref="oval:ssg-obj_inventory_test_package_tftp-server_installed:obj:1"/>
+    </linux:rpminfo_test>
+    <linux:rpminfo_test id="oval:ssg-inventory_test_package_tmux_installed:tst:1" version="1" check="all" comment="package tmux is installed" check_existence="all_exist" state_operator="AND">
+      <linux:object object_ref="oval:ssg-obj_inventory_test_package_tmux_installed:obj:1"/>
+    </linux:rpminfo_test>
     <linux:rpminfo_test id="oval:ssg-inventory_test_package_ufw_installed:tst:1" version="1" check="all" comment="package ufw is installed" check_existence="all_exist" state_operator="AND">
       <linux:object object_ref="oval:ssg-obj_inventory_test_package_ufw_installed:obj:1"/>
     </linux:rpminfo_test>
     <linux:rpminfo_test id="oval:ssg-inventory_test_package_usbguard_installed:tst:1" version="1" check="all" comment="package usbguard is installed" check_existence="all_exist" state_operator="AND">
       <linux:object object_ref="oval:ssg-obj_inventory_test_package_usbguard_installed:obj:1"/>
+    </linux:rpminfo_test>
+    <linux:systemdunitproperty_test id="oval:ssg-test_service_not_running_service_disabled_firewalld_firewalld:tst:1" version="1" check="all" comment="Test that the firewalld service is not running" check_existence="any_exist" state_operator="AND">
+      <linux:object object_ref="oval:ssg-obj_service_not_running_service_disabled_firewalld_firewalld:obj:1"/>
+      <linux:state state_ref="oval:ssg-state_service_not_running_service_disabled_firewalld_firewalld:ste:1"/>
+    </linux:systemdunitproperty_test>
+    <linux:systemdunitproperty_test id="oval:ssg-test_service_loadstate_is_masked_service_disabled_firewalld_firewalld:tst:1" version="1" check="all" comment="Test that the property LoadState from the service firewalld is masked" check_existence="any_exist" state_operator="AND">
+      <linux:object object_ref="oval:ssg-obj_service_loadstate_is_masked_service_disabled_firewalld_firewalld:obj:1"/>
+      <linux:state state_ref="oval:ssg-state_service_loadstate_is_masked_service_disabled_firewalld_firewalld:ste:1"/>
+    </linux:systemdunitproperty_test>
+    <linux:systemdunitproperty_test id="oval:ssg-test_service_not_found_service_disabled_firewalld_firewalld:tst:1" version="1" check="all" comment="Test that the service firewalld is not found" check_existence="any_exist" state_operator="AND">
+      <linux:object object_ref="oval:ssg-obj_service_loadstate_is_masked_service_disabled_firewalld_firewalld:obj:1"/>
+      <linux:state state_ref="oval:ssg-state_service_is_not_found_service_disabled_firewalld_firewalld:ste:1"/>
+    </linux:systemdunitproperty_test>
+    <linux:rpminfo_test id="oval:ssg-service_disabled_firewalldtest_service_firewalld_package_firewalld_removed:tst:1" version="1" check="all" comment="package firewalld is removed" check_existence="none_exist" state_operator="AND">
+      <linux:object object_ref="oval:ssg-obj_service_disabled_firewalldtest_service_firewalld_package_firewalld_removed:obj:1"/>
     </linux:rpminfo_test>
     <linux:systemdunitproperty_test id="oval:ssg-test_service_not_running_service_disabled_iptables_iptables:tst:1" version="1" check="all" comment="Test that the iptables service is not running" check_existence="any_exist" state_operator="AND">
       <linux:object object_ref="oval:ssg-obj_service_not_running_service_disabled_iptables_iptables:obj:1"/>
@@ -1235,6 +1552,9 @@
     <unix:file_object id="oval:ssg-bootc_platform_obj_ostree_symlink_exists:obj:1" version="1" comment="The file /ostree exists">
       <unix:filepath operation="equals">/ostree</unix:filepath>
     </unix:file_object>
+    <unix:symlink_object id="oval:ssg-bootc_platform_obj_ostree_symlink_with_target_exists:obj:1" version="1" comment="The symlink /ostree">
+      <unix:filepath>/ostree</unix:filepath>
+    </unix:symlink_object>
     <linux:rpminfo_object id="oval:ssg-obj_env_has_grub2_installed:obj:1" version="1">
       <linux:name>grub2-common</linux:name>
     </linux:rpminfo_object>
@@ -1250,6 +1570,12 @@
     <unix:file_object id="oval:ssg-object_installed_env_is_a_podman_container:obj:1" version="1" comment="Check file /run/.containerenv">
       <unix:filepath datatype="string">/run/.containerenv</unix:filepath>
     </unix:file_object>
+    <linux:rpminfo_object id="oval:ssg-obj_krb5_server_version_1_17_18:obj:1" version="1">
+      <linux:name>krb5-server</linux:name>
+    </linux:rpminfo_object>
+    <linux:rpminfo_object id="oval:ssg-obj_krb5_workstation_version_1_17_18:obj:1" version="1">
+      <linux:name>krb5-workstation</linux:name>
+    </linux:rpminfo_object>
     <ind:textfilecontent54_object id="oval:ssg-object_nfs_mount_defined:obj:1" version="1">
       <ind:filepath>/etc/fstab</ind:filepath>
       <ind:pattern operation="pattern match">^\s*\[?[\.\w:-]+\]?[:=][/\w-]+\s+[/\w\\-]+\s+nfs[4]?\s+(.*)$</ind:pattern>
@@ -1292,6 +1618,10 @@
       <ind:pattern operation="pattern match">^[\s]*\[domain\/[^]]*]([^\n\[\]]*\n+)+?[\s]*id_provider[ \t]*=[ \t]*((?i)ldap)[ \t]*$</ind:pattern>
       <ind:instance datatype="int">1</ind:instance>
     </ind:textfilecontent54_object>
+    <unix:file_object id="oval:ssg-object_file_sys_firmware_efi:obj:1" version="1" comment="/sys/firmware/efi">
+      <unix:path>/sys/firmware/efi</unix:path>
+      <unix:filename xsi:nil="true"/>
+    </unix:file_object>
     <linux:rpminfo_object id="oval:ssg-obj_inventory_test_kernel_installed:obj:1" version="1">
       <linux:name>kernel</linux:name>
     </linux:rpminfo_object>
@@ -1396,12 +1726,42 @@
       <ind:pattern operation="pattern match">^VERSION_ID=["']?([\w.]+)["']?$</ind:pattern>
       <ind:instance operation="greater than or equal" datatype="int">1</ind:instance>
     </ind:textfilecontent54_object>
+    <ind:textfilecontent54_object id="oval:ssg-obj_os_id_is_os_linux_ol_gt_or_eq_9_0:obj:1" version="1">
+      <ind:filepath>/etc/os-release</ind:filepath>
+      <ind:pattern operation="pattern match">^ID=["']?(\w+)["']?$</ind:pattern>
+      <ind:instance operation="greater than or equal" datatype="int">1</ind:instance>
+    </ind:textfilecontent54_object>
+    <ind:textfilecontent54_object id="oval:ssg-obj_os_linux_ol_gt_or_eq_9_0_gt_or_eq_9_0:obj:1" version="1">
+      <ind:filepath>/etc/os-release</ind:filepath>
+      <ind:pattern operation="pattern match">^VERSION_ID=["']?([\w.]+)["']?$</ind:pattern>
+      <ind:instance operation="greater than or equal" datatype="int">1</ind:instance>
+    </ind:textfilecontent54_object>
     <ind:textfilecontent54_object id="oval:ssg-obj_os_id_is_os_linux_rhel_gt_or_eq_8_7:obj:1" version="1">
       <ind:filepath>/etc/os-release</ind:filepath>
       <ind:pattern operation="pattern match">^ID=["']?(\w+)["']?$</ind:pattern>
       <ind:instance operation="greater than or equal" datatype="int">1</ind:instance>
     </ind:textfilecontent54_object>
     <ind:textfilecontent54_object id="oval:ssg-obj_os_linux_rhel_gt_or_eq_8_7_gt_or_eq_8_7:obj:1" version="1">
+      <ind:filepath>/etc/os-release</ind:filepath>
+      <ind:pattern operation="pattern match">^VERSION_ID=["']?([\w.]+)["']?$</ind:pattern>
+      <ind:instance operation="greater than or equal" datatype="int">1</ind:instance>
+    </ind:textfilecontent54_object>
+    <ind:textfilecontent54_object id="oval:ssg-obj_os_id_is_os_linux_rhel_gt_or_eq_9_0:obj:1" version="1">
+      <ind:filepath>/etc/os-release</ind:filepath>
+      <ind:pattern operation="pattern match">^ID=["']?(\w+)["']?$</ind:pattern>
+      <ind:instance operation="greater than or equal" datatype="int">1</ind:instance>
+    </ind:textfilecontent54_object>
+    <ind:textfilecontent54_object id="oval:ssg-obj_os_linux_rhel_gt_or_eq_9_0_gt_or_eq_9_0:obj:1" version="1">
+      <ind:filepath>/etc/os-release</ind:filepath>
+      <ind:pattern operation="pattern match">^VERSION_ID=["']?([\w.]+)["']?$</ind:pattern>
+      <ind:instance operation="greater than or equal" datatype="int">1</ind:instance>
+    </ind:textfilecontent54_object>
+    <ind:textfilecontent54_object id="oval:ssg-obj_os_id_is_os_linux_rhel_le_or_eq_8_4:obj:1" version="1">
+      <ind:filepath>/etc/os-release</ind:filepath>
+      <ind:pattern operation="pattern match">^ID=["']?(\w+)["']?$</ind:pattern>
+      <ind:instance operation="greater than or equal" datatype="int">1</ind:instance>
+    </ind:textfilecontent54_object>
+    <ind:textfilecontent54_object id="oval:ssg-obj_os_linux_rhel_le_or_eq_8_4_le_or_eq_8_4:obj:1" version="1">
       <ind:filepath>/etc/os-release</ind:filepath>
       <ind:pattern operation="pattern match">^VERSION_ID=["']?([\w.]+)["']?$</ind:pattern>
       <ind:instance operation="greater than or equal" datatype="int">1</ind:instance>
@@ -1426,6 +1786,9 @@
       <ind:pattern operation="pattern match">^VERSION_ID=["']?([\w.]+)["']?$</ind:pattern>
       <ind:instance operation="greater than or equal" datatype="int">1</ind:instance>
     </ind:textfilecontent54_object>
+    <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_aide_installed:obj:1" version="1">
+      <linux:name>aide</linux:name>
+    </linux:rpminfo_object>
     <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_audit_installed:obj:1" version="1">
       <linux:name>audit</linux:name>
     </linux:rpminfo_object>
@@ -1456,6 +1819,9 @@
     <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_iptables_installed:obj:1" version="1">
       <linux:name>iptables</linux:name>
     </linux:rpminfo_object>
+    <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_krb5-libs_installed:obj:1" version="1">
+      <linux:name>krb5-libs</linux:name>
+    </linux:rpminfo_object>
     <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_libpwquality_installed:obj:1" version="1">
       <linux:name>libpwquality</linux:name>
     </linux:rpminfo_object>
@@ -1467,6 +1833,9 @@
     </linux:rpminfo_object>
     <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_logrotate_installed:obj:1" version="1">
       <linux:name>logrotate</linux:name>
+    </linux:rpminfo_object>
+    <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_net-snmp_installed:obj:1" version="1">
+      <linux:name>net-snmp</linux:name>
     </linux:rpminfo_object>
     <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_networkmanager_installed:obj:1" version="1">
       <linux:name>NetworkManager</linux:name>
@@ -1483,8 +1852,14 @@
     <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_openssh-server_le_7_0_le_7_0_installed:obj:1" version="1">
       <linux:name>openssh-server</linux:name>
     </linux:rpminfo_object>
+    <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_openssh-server_le_7_5_le_7_5_installed:obj:1" version="1">
+      <linux:name>openssh-server</linux:name>
+    </linux:rpminfo_object>
     <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_openssh_installed:obj:1" version="1">
       <linux:name>openssh</linux:name>
+    </linux:rpminfo_object>
+    <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_openssl_installed:obj:1" version="1">
+      <linux:name>openssl</linux:name>
     </linux:rpminfo_object>
     <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_pam_installed:obj:1" version="1">
       <linux:name>pam</linux:name>
@@ -1507,11 +1882,20 @@
     <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_shadow-utils_installed:obj:1" version="1">
       <linux:name>shadow-utils</linux:name>
     </linux:rpminfo_object>
+    <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_snmpd_installed:obj:1" version="1">
+      <linux:name>net-snmp</linux:name>
+    </linux:rpminfo_object>
+    <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_squid_installed:obj:1" version="1">
+      <linux:name>squid</linux:name>
+    </linux:rpminfo_object>
     <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_sssd_installed:obj:1" version="1">
       <linux:name>sssd-common</linux:name>
     </linux:rpminfo_object>
     <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_sudo_installed:obj:1" version="1">
       <linux:name>sudo</linux:name>
+    </linux:rpminfo_object>
+    <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_systemd-journal-remote_installed:obj:1" version="1">
+      <linux:name>systemd-journal-remote</linux:name>
     </linux:rpminfo_object>
     <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_systemd_installed:obj:1" version="1">
       <linux:name>systemd</linux:name>
@@ -1522,11 +1906,28 @@
     <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_telnet-server_installed:obj:1" version="1">
       <linux:name>telnet-server</linux:name>
     </linux:rpminfo_object>
+    <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_tftp-server_installed:obj:1" version="1">
+      <linux:name>tftp-server</linux:name>
+    </linux:rpminfo_object>
+    <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_tmux_installed:obj:1" version="1">
+      <linux:name>tmux</linux:name>
+    </linux:rpminfo_object>
     <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_ufw_installed:obj:1" version="1">
       <linux:name>ufw</linux:name>
     </linux:rpminfo_object>
     <linux:rpminfo_object id="oval:ssg-obj_inventory_test_package_usbguard_installed:obj:1" version="1">
       <linux:name>usbguard</linux:name>
+    </linux:rpminfo_object>
+    <linux:systemdunitproperty_object id="oval:ssg-obj_service_not_running_service_disabled_firewalld_firewalld:obj:1" version="1" comment="Retrieve the ActiveState property of firewalld">
+      <linux:unit operation="pattern match">^firewalld\.(service|socket)$</linux:unit>
+      <linux:property>ActiveState</linux:property>
+    </linux:systemdunitproperty_object>
+    <linux:systemdunitproperty_object id="oval:ssg-obj_service_loadstate_is_masked_service_disabled_firewalld_firewalld:obj:1" version="1" comment="Retrieve the LoadState property of firewalld">
+      <linux:unit operation="pattern match">^firewalld\.(service|socket)$</linux:unit>
+      <linux:property>LoadState</linux:property>
+    </linux:systemdunitproperty_object>
+    <linux:rpminfo_object id="oval:ssg-obj_service_disabled_firewalldtest_service_firewalld_package_firewalld_removed:obj:1" version="1">
+      <linux:name>firewalld</linux:name>
     </linux:rpminfo_object>
     <linux:systemdunitproperty_object id="oval:ssg-obj_service_not_running_service_disabled_iptables_iptables:obj:1" version="1" comment="Retrieve the ActiveState property of iptables">
       <linux:unit operation="pattern match">^iptables\.(service|socket)$</linux:unit>
@@ -1556,6 +1957,12 @@
       <unix:filepath operation="equals">/ostree</unix:filepath>
       <unix:type operation="equals">symbolic link</unix:type>
     </unix:file_state>
+    <linux:rpminfo_state id="oval:ssg-state_krb5_server_version_1_17_18:ste:1" version="1" operator="AND">
+      <linux:evr datatype="evr_string" operation="less than">0:1.17-18</linux:evr>
+    </linux:rpminfo_state>
+    <linux:rpminfo_state id="oval:ssg-state_krb5_workstation_version_1_17_18:ste:1" version="1" operator="AND">
+      <linux:evr datatype="evr_string" operation="less than">0:1.17-18</linux:evr>
+    </linux:rpminfo_state>
     <unix:sysctl_state id="oval:ssg-state_runtime_kernel_fips_enabled:ste:1" version="1" operator="AND">
       <unix:value datatype="int" operation="equals">1</unix:value>
     </unix:sysctl_state>
@@ -1580,11 +1987,29 @@
     <ind:textfilecontent54_state id="oval:ssg-state_os_linux_ol_gt_or_eq_8_7_gt_or_eq_8_7:ste:1" version="1" operator="AND">
       <ind:subexpression operation="greater than or equal" datatype="version">8.7</ind:subexpression>
     </ind:textfilecontent54_state>
+    <ind:textfilecontent54_state id="oval:ssg-state_os_id_is_os_linux_ol_gt_or_eq_9_0:ste:1" version="1" operator="AND">
+      <ind:subexpression operation="pattern match">ol</ind:subexpression>
+    </ind:textfilecontent54_state>
+    <ind:textfilecontent54_state id="oval:ssg-state_os_linux_ol_gt_or_eq_9_0_gt_or_eq_9_0:ste:1" version="1" operator="AND">
+      <ind:subexpression operation="greater than or equal" datatype="version">9.0</ind:subexpression>
+    </ind:textfilecontent54_state>
     <ind:textfilecontent54_state id="oval:ssg-state_os_id_is_os_linux_rhel_gt_or_eq_8_7:ste:1" version="1" operator="AND">
       <ind:subexpression operation="pattern match">rhel</ind:subexpression>
     </ind:textfilecontent54_state>
     <ind:textfilecontent54_state id="oval:ssg-state_os_linux_rhel_gt_or_eq_8_7_gt_or_eq_8_7:ste:1" version="1" operator="AND">
       <ind:subexpression operation="greater than or equal" datatype="version">8.7</ind:subexpression>
+    </ind:textfilecontent54_state>
+    <ind:textfilecontent54_state id="oval:ssg-state_os_id_is_os_linux_rhel_gt_or_eq_9_0:ste:1" version="1" operator="AND">
+      <ind:subexpression operation="pattern match">rhel</ind:subexpression>
+    </ind:textfilecontent54_state>
+    <ind:textfilecontent54_state id="oval:ssg-state_os_linux_rhel_gt_or_eq_9_0_gt_or_eq_9_0:ste:1" version="1" operator="AND">
+      <ind:subexpression operation="greater than or equal" datatype="version">9.0</ind:subexpression>
+    </ind:textfilecontent54_state>
+    <ind:textfilecontent54_state id="oval:ssg-state_os_id_is_os_linux_rhel_le_or_eq_8_4:ste:1" version="1" operator="AND">
+      <ind:subexpression operation="pattern match">rhel</ind:subexpression>
+    </ind:textfilecontent54_state>
+    <ind:textfilecontent54_state id="oval:ssg-state_os_linux_rhel_le_or_eq_8_4_le_or_eq_8_4:ste:1" version="1" operator="AND">
+      <ind:subexpression operation="less than or equal" datatype="version">8.4</ind:subexpression>
     </ind:textfilecontent54_state>
     <ind:textfilecontent54_state id="oval:ssg-state_os_id_is_os_linux_rhel_ne_9_0:ste:1" version="1" operator="AND">
       <ind:subexpression operation="pattern match">rhel</ind:subexpression>
@@ -1601,6 +2026,18 @@
     <linux:rpminfo_state id="oval:ssg-ste_inventory_test_package_openssh-server_le_7_0_le_7_0_installed:ste:1" version="1" operator="AND">
       <linux:evr datatype="evr_string" operation="less than">0:7.0-0</linux:evr>
     </linux:rpminfo_state>
+    <linux:rpminfo_state id="oval:ssg-ste_inventory_test_package_openssh-server_le_7_5_le_7_5_installed:ste:1" version="1" operator="AND">
+      <linux:evr datatype="evr_string" operation="less than">0:7.5-0</linux:evr>
+    </linux:rpminfo_state>
+    <linux:systemdunitproperty_state id="oval:ssg-state_service_not_running_service_disabled_firewalld_firewalld:ste:1" version="1" operator="AND" comment="firewalld is not running">
+      <linux:value operation="pattern match">inactive|failed</linux:value>
+    </linux:systemdunitproperty_state>
+    <linux:systemdunitproperty_state id="oval:ssg-state_service_loadstate_is_masked_service_disabled_firewalld_firewalld:ste:1" version="1" operator="AND" comment="LoadState is set to masked">
+      <linux:value>masked</linux:value>
+    </linux:systemdunitproperty_state>
+    <linux:systemdunitproperty_state id="oval:ssg-state_service_is_not_found_service_disabled_firewalld_firewalld:ste:1" version="1" operator="AND" comment="Service is not found">
+      <linux:value>not-found</linux:value>
+    </linux:systemdunitproperty_state>
     <linux:systemdunitproperty_state id="oval:ssg-state_service_not_running_service_disabled_iptables_iptables:ste:1" version="1" operator="AND" comment="iptables is not running">
       <linux:value operation="pattern match">inactive|failed</linux:value>
     </linux:systemdunitproperty_state>

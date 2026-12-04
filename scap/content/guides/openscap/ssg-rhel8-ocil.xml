@@ -2,7 +2,7 @@
 <ocil:ocil xmlns:ocil="http://scap.nist.gov/schema/ocil/2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <ocil:generator>
     <ocil:product_name>build_shorthand.py from SCAP Security Guide</ocil:product_name>
-    <ocil:product_version>ssg: 0.1.82</ocil:product_version>
+    <ocil:product_version>ssg: 0.1.83</ocil:product_version>
     <ocil:schema_version>2.0</ocil:schema_version>
     <ocil:timestamp>2021-03-02T15:45:39</ocil:timestamp>
   </ocil:generator>
@@ -1171,6 +1171,12 @@
         <ocil:test_action_ref>ocil:ssg-audit_rules_privileged_commands_unix_update_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-audit_rules_privileged_commands_useradd_ocil:questionnaire:1">
+      <ocil:title>Ensure auditd Collects Information on the Use of Privileged Commands - useradd</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-audit_rules_privileged_commands_useradd_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-audit_rules_privileged_commands_userhelper_ocil:questionnaire:1">
       <ocil:title>Ensure auditd Collects Information on the Use of Privileged Commands - userhelper</ocil:title>
       <ocil:actions>
@@ -1187,6 +1193,12 @@
       <ocil:title>Ensure auditd Collects Information on the Use of Privileged Commands - usernetctl</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-audit_rules_privileged_commands_usernetctl_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-audit_rules_session_events_ocil:questionnaire:1">
+      <ocil:title>Record Attempts to Alter Process and Session Initiation Information</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-audit_rules_session_events_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-audit_rules_session_events_btmp_ocil:questionnaire:1">
@@ -1943,6 +1955,12 @@
       <ocil:title>Configure Time Service Maxpoll Interval</ocil:title>
       <ocil:actions>
         <ocil:test_action_ref>ocil:ssg-chronyd_or_ntpd_set_maxpoll_action:testaction:1</ocil:test_action_ref>
+      </ocil:actions>
+    </ocil:questionnaire>
+    <ocil:questionnaire id="ocil:ssg-chronyd_or_ntpd_specify_multiple_servers_ocil:questionnaire:1">
+      <ocil:title>Specify Additional Remote NTP Servers</ocil:title>
+      <ocil:actions>
+        <ocil:test_action_ref>ocil:ssg-chronyd_or_ntpd_specify_multiple_servers_action:testaction:1</ocil:test_action_ref>
       </ocil:actions>
     </ocil:questionnaire>
     <ocil:questionnaire id="ocil:ssg-chronyd_or_ntpd_specify_remote_server_ocil:questionnaire:1">
@@ -11138,6 +11156,14 @@
         <ocil:result>FAIL</ocil:result>
       </ocil:when_false>
     </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-audit_rules_privileged_commands_useradd_action:testaction:1" question_ref="ocil:ssg-audit_rules_privileged_commands_useradd_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-audit_rules_privileged_commands_userhelper_action:testaction:1" question_ref="ocil:ssg-audit_rules_privileged_commands_userhelper_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
@@ -11155,6 +11181,14 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-audit_rules_privileged_commands_usernetctl_action:testaction:1" question_ref="ocil:ssg-audit_rules_privileged_commands_usernetctl_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-audit_rules_session_events_action:testaction:1" question_ref="ocil:ssg-audit_rules_session_events_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -12163,6 +12197,14 @@
       </ocil:when_false>
     </ocil:boolean_question_test_action>
     <ocil:boolean_question_test_action id="ocil:ssg-chronyd_or_ntpd_set_maxpoll_action:testaction:1" question_ref="ocil:ssg-chronyd_or_ntpd_set_maxpoll_question:question:1">
+      <ocil:when_true>
+        <ocil:result>PASS</ocil:result>
+      </ocil:when_true>
+      <ocil:when_false>
+        <ocil:result>FAIL</ocil:result>
+      </ocil:when_false>
+    </ocil:boolean_question_test_action>
+    <ocil:boolean_question_test_action id="ocil:ssg-chronyd_or_ntpd_specify_multiple_servers_action:testaction:1" question_ref="ocil:ssg-chronyd_or_ntpd_specify_multiple_servers_question:question:1">
       <ocil:when_true>
         <ocil:result>PASS</ocil:result>
       </ocil:when_true>
@@ -22747,7 +22789,7 @@ password requisite pam_pwquality.so
       <ocil:question_text>To check if pam_pwquality.so is enabled in system-auth, run the following command:
 $ grep pam_pwquality /etc/pam.d/system-auth
 The output should be similar to the following:
-password requisite pam_pwquality.so
+password required pam_pwquality.so
       Is it the case that pam_pwquality.so is not enabled in system-auth?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -24396,6 +24438,15 @@ $ sudo auditctl -l | grep unix_update
       Is it the case that the command does not return a line, or the line is commented out?
       </ocil:question_text>
     </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-audit_rules_privileged_commands_useradd_question:question:1">
+      <ocil:question_text>Verify that Red Hat Enterprise Linux 8 is configured to audit the execution of the "useradd" command with the following command:
+
+$ sudo auditctl -l | grep useradd
+
+-a always,exit -F path=/usr/bin/useradd -F perm=x -F auid&gt;=1000 -F auid!=unset -k privileged-useradd
+      Is it the case that the command does not return a line, or the line is commented out?
+      </ocil:question_text>
+    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-audit_rules_privileged_commands_userhelper_question:question:1">
       <ocil:question_text>Verify that Red Hat Enterprise Linux 8 is configured to audit the execution of the "userhelper" command with the following command:
 
@@ -24420,6 +24471,15 @@ following command:
 $ sudo grep usernetctl /etc/audit/audit.rules /etc/audit/rules.d/*
 It should return a relevant line in the audit rules.
       Is it the case that the command does not return a line, or the line is commented out?
+      </ocil:question_text>
+    </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-audit_rules_session_events_question:question:1">
+      <ocil:question_text>To determine if the system is configured to audit attempts to alter process
+and session initiation information, run the following command:
+$ sudo auditctl -l | grep -E '(/var/run/utmp|/var/log/btmp|/var/log/wtmp)'
+If the system is configured to watch these files, lines should be returned for
+each file specified (and with perm=wa for each).
+      Is it the case that there is not output?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-audit_rules_session_events_btmp_question:question:1">
@@ -25848,6 +25908,21 @@ server [ntp.server.name] iburst maxpoll .
       Is it the case that "maxpoll" has not been set to the value of "&lt;sub idref="var_time_service_set_maxpoll" /&gt;", is commented out, or is missing?
       </ocil:question_text>
     </ocil:boolean_question>
+    <ocil:boolean_question id="ocil:ssg-chronyd_or_ntpd_specify_multiple_servers_question:question:1">
+      <ocil:question_text>Verify that Red Hat Enterprise Linux 8 is configured with more than one remote NTP server.
+
+If the system uses chronyd as the NTP daemon (the default), run the following command:
+$ sudo grep -E "^[[:space:]]*server[[:space:]]+" /etc/chrony.conf
+
+Also check any drop-in configuration files the daemon includes.
+
+If the system uses ntpd as the NTP daemon, run the following command instead:
+$ sudo grep -E "^[[:space:]]*server[[:space:]]+" /etc/ntp.conf
+
+Two or more server lines must be returned for the NTP daemon that is in use.
+      Is it the case that fewer than two remote NTP servers are configured for the NTP daemon in use?
+      </ocil:question_text>
+    </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-chronyd_or_ntpd_specify_remote_server_question:question:1">
       <ocil:question_text>To verify that a remote NTP service is configured for time synchronization,
 open the following file:
@@ -26069,11 +26144,12 @@ card_drivers = ;
     <ocil:boolean_question id="ocil:ssg-configure_openssl_crypto_policy_question:question:1">
       <ocil:question_text>To verify that OpenSSL uses the system crypto policy, check out that the OpenSSL config file
 /etc/pki/tls/openssl.cnf contains the [ crypto_policy ] section with the
-.include /etc/crypto-policies/back-ends/opensslcnf.config directive:
+.include = /etc/crypto-policies/back-ends/opensslcnf.config directive:
 
-$ sudo grep '\.include\s* /etc/crypto-policies/back-ends/opensslcnf.config$' /etc/pki/tls/openssl.cnf.
+
+$ sudo grep '\.include\s*=\s*/etc/crypto-policies/back-ends/opensslcnf.config$' /etc/pki/tls/openssl.cnf.
       Is it the case that the OpenSSL config file doesn't contain the whole section,
-or the section doesn't contain the &lt;pre&gt;.include /etc/crypto-policies/back-ends/opensslcnf.config&lt;/pre&gt; directive?
+or the section doesn't contain the &lt;pre&gt;.include = /etc/crypto-policies/back-ends/opensslcnf.config&lt;/pre&gt; directive?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-configure_openssl_tls_crypto_policy_question:question:1">
@@ -26899,11 +26975,13 @@ If the log_group is "root" or is not set, the correct permissions are 0700, othe
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-disable_ctrlaltdel_burstaction_question:question:1">
-      <ocil:question_text>To ensure the system is configured to ignore the Ctrl-Alt-Del setting,
+      <ocil:question_text>
+To ensure the system is configured to ignore the Ctrl-Alt-Del setting,
 enter the following command:
-$ sudo grep -i ctrlaltdelburstaction /etc/systemd/system.conf
+$ sudo grep -iR CtrlAltDelBurstAction /etc/systemd/system.conf /etc/systemd/system.conf.d/*.conf
 The output should return:
-CtrlAltDelBurstAction=none
+/etc/systemd/system.conf.d/55-CtrlAltDel-BurstAction.conf:CtrlAltDelBurstAction=none
+Verify that the setting occurs in a [Manager] section.
       Is it the case that the system is configured to reboot when Ctrl-Alt-Del is pressed more than 7 times in 2 seconds.?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -27207,6 +27285,7 @@ stat: cannot stat `/etc/at.deny': No such file or directory
 Check the group-owner of each audit tool by running the following command:
 
 
+
 $ sudo stat -c "%G %n" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/rsyslogd /sbin/augenrules
 
 
@@ -27228,6 +27307,7 @@ root /sbin/augenrules
 Check the owner of each audit tool by running the following command:
 
 
+
 $ sudo stat -c "%U %n" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/rsyslogd /sbin/augenrules
 
 
@@ -27247,6 +27327,7 @@ root /sbin/augenrules
       <ocil:question_text>Verify the audit tools are protected from unauthorized access, deletion, or modification by checking the permissive mode.
 
 Check the octal permission of each audit tool by running the following command:
+
 
 
 $ sudo stat -c "%U %n" /sbin/auditctl /sbin/aureport /sbin/ausearch /sbin/autrace /sbin/auditd /sbin/rsyslogd /sbin/augenrules
@@ -29346,7 +29427,8 @@ The command should not return any output.
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-grub2_password_question:question:1">
-      <ocil:question_text>First, check whether the password is defined in either /boot/grub2/user.cfg or
+      <ocil:question_text>
+First, check whether the password is defined in either /boot/grub2/user.cfg or
 /boot/grub2/grub.cfg.
 Run the following commands:
 $ sudo grep '^[\s]*GRUB2_PASSWORD=grub\.pbkdf2\.sha512.*$' /boot/grub2/user.cfg
@@ -29462,25 +29544,38 @@ If the command returns a line, it means that debug-shell service is being enable
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-grub2_uefi_admin_username_question:question:1">
-      <ocil:question_text>To verify the boot loader superuser account has been set, run the following
-command:
-sudo grep -A1 "superusers" /boot/efi/EFI/redhat/grub.cfg
+      <ocil:question_text>
+To verify the boot loader superuser account has been set, run the following command:
+# grep -iw "superusers" /boot/grub2/grub.cfg
 The output should show the following:
 set superusers="superusers-account"
 export superusers
-where superusers-account is the actual account name different from common names like root,
-admin, or administrator and different from any other existing user name.
-      Is it the case that superuser account is not set or is set to an existing name or to a common name?
+where superusers-account is the actual account name and is not root, admin, administrator,
+superuser, unlock, or any other existing user name.
+
+If /boot/grub2/grub.cfg is absent on an older RHEL 8 deployment, run:
+# grep -iw "superusers" /boot/efi/EFI/redhat/grub.cfg
+
+If superusers is not defined or is set to root, admin, administrator, superuser,
+unlock, or an existing user name, this is a finding.
+      Is it the case that superuser account is not set or is set to root, admin, administrator, superuser, unlock, or an existing user name?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-grub2_uefi_password_question:question:1">
-      <ocil:question_text>To verify the boot loader superuser password has been set, run the following command:
-$ sudo grep "^[\s]*GRUB2_PASSWORD=grub\.pbkdf2\.sha512.*$" /boot/efi/EFI/redhat/user.cfg
+      <ocil:question_text>
+To verify the boot loader superuser password has been set, run the following command:
+# grep -iw "GRUB2_PASSWORD" /boot/grub2/user.cfg
 The output should be similar to:
 GRUB2_PASSWORD=grub.pbkdf2.sha512.10000.C4E08AC72FBFF7E837FD267BFAD7AEB3D42DDC
 2C99F2A94DD5E2E75C2DC331B719FE55D9411745F82D1B6CFD9E927D61925F9BBDD1CFAA0080E0
 916F7AB46E0D.1302284FCCC52CD73BA3671C6C12C26FF50BA873293B24EE2A96EE3B57963E6D7
 0C83964B473EC8F93B07FE749AA6710269E904A9B08A6BBACB00A2D242AD828
+
+If /boot/grub2/user.cfg is absent on an older RHEL 8 deployment, run:
+# grep -iw "GRUB2_PASSWORD" /boot/efi/EFI/redhat/user.cfg
+
+If the GRUB2_PASSWORD entry does not exist in the applicable location or does not
+begin with grub.pbkdf2.sha512, this is a finding.
       Is it the case that no password is set?
       </ocil:question_text>
     </ocil:boolean_question>
@@ -36930,7 +37025,7 @@ crypt_style =
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-set_password_hashing_algorithm_logindefs_question:question:1">
       <ocil:question_text>
-Verify that the shadow password suite configuration is set to encrypt password with a FIPS 140-2 approved cryptographic hashing algorithm.
+Verify that the shadow password suite configuration is set to encrypt password with a FIPS 140-2-approved cryptographic hashing algorithm.
 
 Check the hashing algorithm that is being used to hash passwords with the following command:
 
@@ -38750,7 +38845,7 @@ enp6s0          ethernet  disconnected  --
 p2p-dev-wlp7s0  wifi-p2p  disconnected  --
 lo              loopback  unmanaged     --
 virbr0-nic      tun       unmanaged     --
-      Is it the case that a wireless interface is configured and has not been documented and approved by the Information System Security Officer (ISSO)?
+      Is it the case that a wireless interface is configured and has not been documented and approved by the information system security officer (ISSO)?
       </ocil:question_text>
     </ocil:boolean_question>
     <ocil:boolean_question id="ocil:ssg-xwayland_disabled_question:question:1">

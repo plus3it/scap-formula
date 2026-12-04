@@ -5,3 +5,6 @@ manage scap content:
     - name: '{{ scap.content.local_dir }}'
     - source: {{ scap.content.source }}
     - makedirs: True
+{%- if scap.content.include_pat %}
+    - include_pat: {{ scap.content.include_pat | json }}
+{%- endif %}
