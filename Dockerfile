@@ -1,1 +1,1 @@
-FROM plus3it/tardigrade-ci:0.33.2
+FROM plus3it/tardigrade-ci:0.35.0
